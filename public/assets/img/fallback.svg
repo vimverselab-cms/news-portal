@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" role="img" aria-label="News image placeholder">
+  <rect width="800" height="500" fill="#F2F0EA"/>
+  <rect x="0" y="0" width="800" height="500" fill="url(#g)" opacity="0.5"/>
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#FFFFFF"/>
+      <stop offset="1" stop-color="#E7E4DC"/>
+    </linearGradient>
+  </defs>
+  <g fill="none" stroke="#9AA0A6" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="286" y="166" width="228" height="168" rx="10"/>
+    <path d="M318 218h164M318 250h164M318 282h104"/>
+    <path d="M336 166h128l24 34H312z" fill="#E3E0D8"/>
+    <circle cx="342" cy="200" r="8" fill="#D90429" stroke="none"/>
+  </g>
+  <text x="400" y="390" text-anchor="middle" font-family="Georgia, serif" font-size="22" fill="#7C838B">Image unavailable</text>
+  <text x="400" y="416" text-anchor="middle" font-family="Arial, sans-serif" font-size="10" letter-spacing="3" fill="#9AA0A6">YOUR NEWS</text>
+</svg>

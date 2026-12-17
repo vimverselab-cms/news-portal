@@ -1,0 +1,304 @@
+---
+// Migrated from article.html. Texts, links and images live in content/data/article.json.
+import data from '../../content/data/article.json';
+import { createCms } from '../cms/attrs';
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const cms = createCms(data);
+---
+
+<BaseLayout
+  file="content/data/article.json"
+  theme={{
+    lang: "bn",
+    htmlAttrs: {"dir":"ltr"},
+    bodyAttrs: {},
+    styles: ["https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,400;1,6..72,500&family=Noto+Serif+Bengali:wght@400;500;600;700&display=swap","/assets/css/style.css","/theme-bridge.css"],
+    channels: {"selector":"html:root:not(.dark):not([data-theme='dark'])","vars":{"primary":"primary","on-primary":"primaryContrast","bg":"background","surface":"surface","surface-2":"surfaceAlt","text":"text","muted":"muted","border":"border"}},
+  }}
+>
+  <Fragment slot="head">
+    <script is:inline src="/assets/js/config.js"></script>
+    <script is:inline>
+(function () {
+  try {
+    var key = CONFIG.storageKeys.theme;
+    var saved = localStorage.getItem(key);
+    var dark = saved ? saved === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
+    document.documentElement.classList.toggle('dark', dark);
+    document.documentElement.setAttribute('data-theme', dark ? 'dark' : 'light');
+    var meta = document.querySelector('meta[name="theme-color"]');
+    if (meta) meta.setAttribute('content', dark ? '#0C0D0F' : '#FFFFFF');
+  } catch (err) {
+    document.documentElement.classList.remove('dark');
+    document.documentElement.setAttribute('data-theme', 'light');
+  }
+})();
+</script>
+    <script is:inline src="https://cdn.tailwindcss.com"></script>
+    <script is:inline>
+  tailwind.config = {
+    darkMode: 'class',
+    theme: {
+      extend: {
+        colors: {
+          bg: 'rgb(var(--bg) / <alpha-value>)',
+          'bg-2': 'rgb(var(--bg-2) / <alpha-value>)',
+          surface: 'rgb(var(--surface) / <alpha-value>)',
+          'surface-2': 'rgb(var(--surface-2) / <alpha-value>)',
+          ink: 'rgb(var(--text) / <alpha-value>)',
+          muted: 'rgb(var(--muted) / <alpha-value>)',
+          line: 'rgb(var(--border) / <alpha-value>)',
+          primary: 'rgb(var(--primary) / <alpha-value>)',
+          'on-primary': 'rgb(var(--on-primary) / <alpha-value>)',
+          accent: 'rgb(var(--accent) / <alpha-value>)',
+          live: 'rgb(var(--live) / <alpha-value>)',
+          band: 'rgb(var(--band) / <alpha-value>)',
+          'band-text': 'rgb(var(--band-text) / <alpha-value>)'
+        },
+        fontFamily: {
+          display: ['Newsreader', 'Georgia', 'serif'],
+          ui: ['Inter', 'system-ui', 'sans-serif'],
+          bn: ['"Noto Serif Bengali"', 'serif']
+        }
+      }
+    }
+  };
+</script>
+    <script is:inline src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  </Fragment>
+
+
+<a data-i18n="nav.skip" {...cms.field('link1', 'link', { class: "sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[130] focus:rounded-lg focus:bg-ink focus:px-4 focus:py-2.5 focus:text-sm focus:font-semibold focus:text-bg" })}><span data-cms-text>{cms.text('link1.text')}</span></a>
+
+
+<div class="nw-topbar">
+  <div class="nw-container nw-topbar__inner">
+    <div class="nw-topbar__group">
+      <span class="nw-topbar__strong hidden sm:inline" data-date-long=""></span>
+      <span class="nw-topbar__strong sm:hidden" data-date-short=""></span>
+      <span class="nw-topbar__sep nw-topbar__hide-sm"></span>
+      <span class="nw-topbar__hide-sm" data-edition=""></span>
+      <span class="nw-topbar__sep nw-topbar__hide-sm"></span>
+      <span class="nw-masthead__weather nw-topbar__hide-sm">
+        <i data-lucide="cloud-sun" class="h-3.5 w-3.5 text-accent"></i>
+        <span data-weather=""></span>
+      </span>
+    </div>
+    <div class="nw-topbar__group">
+      <a data-i18n="nav.epaper" {...cms.field('link2', 'link', { class: "nw-topbar__hide-sm" })}><span data-cms-text>{cms.text('link2.text')}</span></a>
+      <a data-i18n="nav.tipShort" {...cms.field('link3', 'link', { class: "nw-topbar__strong nw-topbar__hide-xs" })}><span data-cms-text>{cms.text('link3.text')}</span></a>
+      <button type="button" class="nw-lang-btn" data-lang-toggle="" aria-label="Switch language" data-i18n-aria="nav.language">
+        <i data-lucide="languages" class="h-3.5 w-3.5"></i>
+        <span data-lang-label="" {...cms.field('text1', 'text')}>{cms.text('text1')}</span>
+      </button>
+      <button type="button" class="nw-icon-btn nw-theme-btn" data-theme-toggle="" aria-label="Switch theme" aria-pressed="false">
+        <i data-lucide="sun" class="icon-sun h-4 w-4"></i>
+        <i data-lucide="moon" class="icon-moon h-4 w-4"></i>
+      </button>
+    </div>
+  </div>
+</div>
+
+<header class="nw-masthead">
+  <div class="nw-container nw-masthead__grid">
+    <div class="nw-masthead__side">
+      <span><strong data-edition=""></strong></span>
+      <span data-date-long=""></span>
+      <span class="nw-masthead__weather">
+        <i data-lucide="cloud-sun" class="h-3.5 w-3.5 text-accent"></i>
+        <span data-weather=""></span>
+      </span>
+    </div>
+
+    <a href="/" class="nw-wordmark" aria-label="YOUR NEWS home">
+      <span data-brand-first=""></span><span class="nw-wordmark__last" data-brand-last=""></span>
+      <span class="nw-wordmark__tagline" data-tagline=""></span>
+    </a>
+
+    <div class="nw-masthead__side nw-masthead__side--right">
+      <div class="nw-masthead__cta">
+        <a href="/desk" class="nw-btn nw-btn--primary">
+          <i data-lucide="send" class="h-3.5 w-3.5"></i>
+          <span data-i18n="nav.tipShort" {...cms.field('text2', 'text')}>{cms.text('text2')}</span>
+        </a>
+        <a data-i18n="nav.epaper" {...cms.field('link4', 'link', { class: "nw-btn nw-btn--ghost nw-topbar__hide-sm" })}><span data-cms-text>{cms.text('link4.text')}</span></a>
+      </div>
+      <span class="nw-topbar__hide-sm"><span data-i18n="front.edition" {...cms.field('text3', 'text')}>{cms.text('text3')}</span></span>
+    </div>
+  </div>
+</header>
+
+<nav class="nw-nav" data-site-nav="" aria-label="Sections" data-i18n-aria="nav.sections">
+  <div class="nw-container nw-nav__inner">
+    <button type="button" class="nw-menu-btn" data-menu-open="" aria-label="Open menu" data-i18n-aria="nav.openMenu" aria-haspopup="dialog" aria-controls="nw-menu">
+      <i data-lucide="menu" class="h-5 w-5"></i>
+    </button>
+    <div class="nw-nav__links" data-nav-sections=""></div>
+    <div class="nw-nav__tools">
+      <button type="button" class="nw-icon-btn" data-search-open="" aria-label="Search" data-i18n-aria="nav.search" aria-haspopup="dialog" aria-controls="nw-search">
+        <i data-lucide="search" class="h-[19px] w-[19px]"></i>
+      </button>
+      <a href="/desk" class="nw-icon-btn nw-topbar__hide-sm" aria-label="Send a news tip" data-i18n-aria="nav.tip">
+        <i data-lucide="send" class="h-[18px] w-[18px]"></i>
+      </a>
+      <button type="button" class="nw-icon-btn relative" data-bookmarks-open="" aria-label="Saved stories" data-i18n-aria="nav.bookmarks" aria-haspopup="dialog" aria-controls="nw-bookmarks">
+        <i data-lucide="bookmark" class="h-[19px] w-[19px]"></i>
+        <span data-bookmark-count="" {...cms.field('text4', 'text', { class: "nw-badge" })}>{cms.text('text4')}</span>
+      </button>
+    </div>
+  </div>
+</nav>
+
+
+<div class="nw-reading-progress" id="reading-progress" role="progressbar" aria-label="Reading progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"></div>
+
+<main id="main">
+  <div class="nw-container">
+    <div id="article-root" class="pb-10"></div>
+  </div>
+</main>
+
+<div class="nw-bottom-bar" id="article-bar" hidden="">
+  <button type="button" id="bar-bookmark" data-bookmark="" aria-label="Save story">
+    <i data-lucide="bookmark" class="h-[18px] w-[18px]"></i>
+    <span data-i18n="article.saveStory" {...cms.field('text5', 'text')}>{cms.text('text5')}</span>
+  </button>
+  <div class="flex items-center justify-center gap-1">
+    <button type="button" data-font="dec" aria-label="Smaller text" {...cms.field('text6', 'text', { class: "grid h-8 w-8 place-items-center rounded-full text-[11px] font-bold" })}>{cms.text('text6')}</button>
+    <span data-font-value="" {...cms.field('text7', 'text', { class: "text-[9px] text-muted" })}>{cms.text('text7')}</span>
+    <button type="button" data-font="inc" aria-label="Larger text" {...cms.field('text8', 'text', { class: "grid h-8 w-8 place-items-center rounded-full text-[13px] font-bold" })}>{cms.text('text8')}</button>
+  </div>
+  <button type="button" data-share-copy="" aria-label="Copy link">
+    <i data-lucide="link" class="h-[18px] w-[18px]"></i>
+    <span data-i18n="article.copyShort" {...cms.field('text9', 'text')}>{cms.text('text9')}</span>
+  </button>
+  <a id="bar-next" href="/">
+    <i data-lucide="arrow-right" class="h-[18px] w-[18px]"></i>
+    <span data-i18n="article.next" {...cms.field('text10', 'text')}>{cms.text('text10')}</span>
+  </a>
+</div>
+
+<a id="next-float" class="nw-next-float" href="/" hidden="">
+  <span data-i18n="article.nextStory" {...cms.field('text11', 'text', { class: "text-[9px] font-bold uppercase tracking-[0.14em] text-primary" })}>{cms.text('text11')}</span>
+  <span id="next-float-title" class="mt-0.5 block max-w-[280px] truncate text-[12px] font-semibold"></span>
+</a>
+
+
+<footer class="nw-footer">
+  <div class="nw-container">
+    <div class="nw-footer__grid">
+      <div>
+        <a href="/" class="nw-footer__brand" aria-label="YOUR NEWS home"><span data-brand-first=""></span> <span data-brand-last=""></span></a>
+        <p class="nw-footer__about" data-i18n="footer.about"></p>
+        <div class="nw-footer__social">
+          <a href="#" data-social="facebook" aria-label="Facebook"><i data-lucide="facebook" class="h-4 w-4"></i></a>
+          <a href="#" data-social="instagram" aria-label="Instagram"><i data-lucide="instagram" class="h-4 w-4"></i></a>
+          <a href="#" data-social="youtube" aria-label="YouTube"><i data-lucide="youtube" class="h-4 w-4"></i></a>
+          <a href="#" data-social="tiktok" aria-label="TikTok"><i data-lucide="music-2" class="h-4 w-4"></i></a>
+          <a data-wa-link="" href="https://wa.me/8801817807594" aria-label="WhatsApp"><i data-lucide="message-circle" class="h-4 w-4"></i></a>
+        </div>
+        <p class="mt-5 text-[11px] leading-relaxed text-[rgb(242_239_231/0.64)]">
+          <span data-i18n="footer.editor" {...cms.field('text12', 'text')}>{cms.text('text12')}</span>: <strong class="font-medium text-[rgb(242_239_231/0.85)]" data-editor=""></strong>
+          <span class="mx-1.5">·</span>
+          <span data-i18n="footer.publisher" {...cms.field('text13', 'text')}>{cms.text('text13')}</span>: <strong class="font-medium text-[rgb(242_239_231/0.85)]" data-publisher=""></strong>
+        </p>
+      </div>
+
+      <div>
+        <p data-i18n="footer.sections" {...cms.field('text14', 'text', { class: "nw-footer__title" })}>{cms.text('text14')}</p>
+        <ul class="mt-3" data-footer-sections=""></ul>
+      </div>
+
+      <div>
+        <p data-i18n="footer.company" {...cms.field('text15', 'text', { class: "nw-footer__title" })}>{cms.text('text15')}</p>
+        <ul class="mt-3">
+          <li><a data-i18n="footer.aboutUs" {...cms.field('link5', 'link', { class: "nw-footer__link" })}><span data-cms-text>{cms.text('link5.text')}</span></a></li>
+          <li><a data-i18n="footer.editorial" {...cms.field('link6', 'link', { class: "nw-footer__link" })}><span data-cms-text>{cms.text('link6.text')}</span></a></li>
+          <li><a data-i18n="footer.corrections" {...cms.field('link7', 'link', { class: "nw-footer__link" })}><span data-cms-text>{cms.text('link7.text')}</span></a></li>
+          <li><a data-i18n="footer.advertise" {...cms.field('link8', 'link', { class: "nw-footer__link" })}><span data-cms-text>{cms.text('link8.text')}</span></a></li>
+          <li><a data-i18n="footer.desk" {...cms.field('link9', 'link', { class: "nw-footer__link" })}><span data-cms-text>{cms.text('link9.text')}</span></a></li>
+          <li><a data-i18n="footer.careers" {...cms.field('link10', 'link', { class: "nw-footer__link" })}><span data-cms-text>{cms.text('link10.text')}</span></a></li>
+          <li><a data-i18n="footer.archive" {...cms.field('link11', 'link', { class: "nw-footer__link" })}><span data-cms-text>{cms.text('link11.text')}</span></a></li>
+        </ul>
+      </div>
+
+      <div>
+        <p data-i18n="footer.contact" {...cms.field('text16', 'text', { class: "nw-footer__title" })}>{cms.text('text16')}</p>
+        <ul class="mt-3 space-y-2">
+          <li><a data-wa-link="" href="https://wa.me/8801817807594" class="nw-footer__link inline-flex items-center gap-2"><i data-lucide="message-circle" class="h-3.5 w-3.5 text-[#25D366]"></i><span data-phone=""></span></a></li>
+          <li><a data-phone-link="" href="tel:+8801817807594" class="nw-footer__link inline-flex items-center gap-2"><i data-lucide="phone" class="h-3.5 w-3.5"></i><span data-phone=""></span></a></li>
+          <li><a data-email-link="" href="mailto:desk@yournews.com.bd" class="nw-footer__link inline-flex items-center gap-2"><i data-lucide="mail" class="h-3.5 w-3.5"></i><span data-email=""></span></a></li>
+          <li class="flex items-start gap-2 text-[12.5px] leading-relaxed text-[rgb(242_239_231/0.6)]"><i data-lucide="map-pin" class="mt-0.5 h-3.5 w-3.5 shrink-0"></i><span data-address=""></span></li>
+          <li class="flex items-start gap-2 text-[12.5px] leading-relaxed text-[rgb(242_239_231/0.6)]"><i data-lucide="clock" class="mt-0.5 h-3.5 w-3.5 shrink-0"></i><span><span data-i18n="footer.hours" {...cms.field('text17', 'text')}>{cms.text('text17')}</span>: <span data-hours=""></span></span></li>
+        </ul>
+
+        <div class="nw-footer__channel">
+          <div class="min-w-0">
+            <strong data-i18n="footer.channel" {...cms.field('text18', 'text')}>{cms.text('text18')}</strong>
+            <span data-i18n="front.whatsappText" {...cms.field('text19', 'text')}>{cms.text('text19')}</span>
+          </div>
+          <a data-channel-link="" href="https://wa.me/8801817807594" class="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-[#25D366] text-[#083b26]" aria-label="WhatsApp channel">
+            <i data-lucide="arrow-up-right" class="h-4 w-4"></i>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <div class="nw-footer__how">
+      <div>
+        <strong><span {...cms.field('text20', 'text', { class: "nw-footer__step" })}>{cms.text('text20')}</span> · <span data-i18n="footer.desk" {...cms.field('text21', 'text')}>{cms.text('text21')}</span></strong>
+        <span data-i18n="desk.how1Text" {...cms.field('text22', 'text', { class: "nw-footer__how-text" })}>{cms.text('text22')}</span>
+      </div>
+      <div>
+        <strong><span {...cms.field('text23', 'text', { class: "nw-footer__step" })}>{cms.text('text23')}</span> <span {...cms.field('text24', 'text')}>{cms.text('text24')}</span></strong>
+        <span data-i18n="desk.how2Text" {...cms.field('text25', 'text', { class: "nw-footer__how-text" })}>{cms.text('text25')}</span>
+      </div>
+      <div>
+        <strong><span {...cms.field('text26', 'text', { class: "nw-footer__step" })}>{cms.text('text26')}</span> · <span data-i18n="footer.editorial" {...cms.field('text27', 'text')}>{cms.text('text27')}</span></strong>
+        <span data-i18n="desk.how3Text" {...cms.field('text28', 'text', { class: "nw-footer__how-text" })}>{cms.text('text28')}</span>
+      </div>
+    </div>
+
+    <div class="nw-footer__bottom">
+      <p>© <span data-year=""></span> <span data-site-name=""></span>. <span data-i18n="footer.copyright" {...cms.field('text29', 'text')}>{cms.text('text29')}</span></p>
+      <div class="nw-footer__bottom-links">
+        <a data-i18n="footer.privacy" {...cms.field('link12', 'link')}><span data-cms-text>{cms.text('link12.text')}</span></a>
+        <a data-i18n="footer.terms" {...cms.field('link13', 'link')}><span data-cms-text>{cms.text('link13.text')}</span></a>
+        <a data-i18n="footer.refund" {...cms.field('link14', 'link')}><span data-cms-text>{cms.text('link14.text')}</span></a>
+        <a data-i18n="footer.delivery" {...cms.field('link15', 'link')}><span data-cms-text>{cms.text('link15.text')}</span></a>
+      </div>
+      <div class="nw-footer__chips">
+        <span data-i18n="footer.badge1" {...cms.field('text30', 'text', { class: "nw-footer__chip" })}>{cms.text('text30')}</span>
+        <span data-i18n="footer.badge2" {...cms.field('text31', 'text', { class: "nw-footer__chip" })}>{cms.text('text31')}</span>
+        <span data-i18n="footer.badge3" {...cms.field('text32', 'text', { class: "nw-footer__chip" })}>{cms.text('text32')}</span>
+        <span data-i18n="footer.badge4" {...cms.field('text33', 'text', { class: "nw-footer__chip" })}>{cms.text('text33')}</span>
+      </div>
+      <button type="button" class="nw-footer__top" data-back-top="">
+        <i data-lucide="arrow-up" class="h-3.5 w-3.5"></i>
+        <span data-i18n="nav.backTop" {...cms.field('text34', 'text')}>{cms.text('text34')}</span>
+      </button>
+    </div>
+  </div>
+</footer>
+
+
+<noscript>
+  &lt;div style="max-width:720px;margin:40px auto;padding:20px;border:1px solid #ddd;font-family:system-ui,sans-serif"&gt;
+    This story needs JavaScript to render. Please enable JavaScript.
+  &lt;/div&gt;
+</noscript>
+
+<script is:inline type="application/ld+json" id="article-jsonld">
+{"@context":"https://schema.org","@type":"NewsArticle","headline":"Story","description":"Read the full story on YOUR NEWS."}
+</script>
+
+<script is:inline src="/assets/js/news.js"></script>
+<script is:inline src="/assets/js/i18n.js"></script>
+<script is:inline src="/assets/js/store.js"></script>
+<script is:inline src="/assets/js/article.js"></script>
+<script is:inline>if (window.lucide) lucide.createIcons();</script>
+
+
+
+</BaseLayout>

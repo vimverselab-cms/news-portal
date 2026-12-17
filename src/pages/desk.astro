@@ -1,0 +1,644 @@
+---
+// Migrated from desk.html. Texts, links and images live in content/data/desk.json.
+import data from '../../content/data/desk.json';
+import { createCms } from '../cms/attrs';
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const cms = createCms(data);
+---
+
+<BaseLayout
+  file="content/data/desk.json"
+  theme={{
+    lang: "bn",
+    htmlAttrs: {"dir":"ltr"},
+    bodyAttrs: {},
+    styles: ["https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,400;1,6..72,500&family=Noto+Serif+Bengali:wght@400;500;600;700&display=swap","/assets/css/style.css","/theme-bridge.css"],
+    channels: {"selector":"html:root:not(.dark):not([data-theme='dark'])","vars":{"primary":"primary","on-primary":"primaryContrast","bg":"background","surface":"surface","surface-2":"surfaceAlt","text":"text","muted":"muted","border":"border"}},
+  }}
+>
+  <Fragment slot="head">
+    <script is:inline src="/assets/js/config.js"></script>
+    <script is:inline>
+(function () {
+  try {
+    var key = CONFIG.storageKeys.theme;
+    var saved = localStorage.getItem(key);
+    var dark = saved ? saved === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
+    document.documentElement.classList.toggle('dark', dark);
+    document.documentElement.setAttribute('data-theme', dark ? 'dark' : 'light');
+    var meta = document.querySelector('meta[name="theme-color"]');
+    if (meta) meta.setAttribute('content', dark ? '#0C0D0F' : '#FFFFFF');
+  } catch (err) {
+    document.documentElement.classList.remove('dark');
+    document.documentElement.setAttribute('data-theme', 'light');
+  }
+})();
+</script>
+    <script is:inline src="https://cdn.tailwindcss.com"></script>
+    <script is:inline>
+  tailwind.config = {
+    darkMode: 'class',
+    theme: {
+      extend: {
+        colors: {
+          bg: 'rgb(var(--bg) / <alpha-value>)',
+          'bg-2': 'rgb(var(--bg-2) / <alpha-value>)',
+          surface: 'rgb(var(--surface) / <alpha-value>)',
+          'surface-2': 'rgb(var(--surface-2) / <alpha-value>)',
+          ink: 'rgb(var(--text) / <alpha-value>)',
+          muted: 'rgb(var(--muted) / <alpha-value>)',
+          line: 'rgb(var(--border) / <alpha-value>)',
+          primary: 'rgb(var(--primary) / <alpha-value>)',
+          'on-primary': 'rgb(var(--on-primary) / <alpha-value>)',
+          accent: 'rgb(var(--accent) / <alpha-value>)',
+          live: 'rgb(var(--live) / <alpha-value>)',
+          band: 'rgb(var(--band) / <alpha-value>)',
+          'band-text': 'rgb(var(--band-text) / <alpha-value>)'
+        },
+        fontFamily: {
+          display: ['Newsreader', 'Georgia', 'serif'],
+          ui: ['Inter', 'system-ui', 'sans-serif'],
+          bn: ['"Noto Serif Bengali"', 'serif']
+        }
+      }
+    }
+  };
+</script>
+    <script is:inline src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  </Fragment>
+
+
+<a data-i18n="nav.skip" {...cms.field('link1', 'link', { class: "sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[130] focus:rounded-lg focus:bg-ink focus:px-4 focus:py-2.5 focus:text-sm focus:font-semibold focus:text-bg" })}><span data-cms-text>{cms.text('link1.text')}</span></a>
+
+
+<div class="nw-topbar">
+  <div class="nw-container nw-topbar__inner">
+    <div class="nw-topbar__group">
+      <span class="nw-topbar__strong hidden sm:inline" data-date-long=""></span>
+      <span class="nw-topbar__strong sm:hidden" data-date-short=""></span>
+      <span class="nw-topbar__sep nw-topbar__hide-sm"></span>
+      <span class="nw-topbar__hide-sm" data-edition=""></span>
+      <span class="nw-topbar__sep nw-topbar__hide-sm"></span>
+      <span class="nw-masthead__weather nw-topbar__hide-sm">
+        <i data-lucide="cloud-sun" class="h-3.5 w-3.5 text-accent"></i>
+        <span data-weather=""></span>
+      </span>
+    </div>
+    <div class="nw-topbar__group">
+      <a data-i18n="nav.epaper" {...cms.field('link2', 'link', { class: "nw-topbar__hide-sm" })}><span data-cms-text>{cms.text('link2.text')}</span></a>
+      <a data-i18n="nav.tipShort" {...cms.field('link3', 'link', { class: "nw-topbar__strong nw-topbar__hide-xs" })}><span data-cms-text>{cms.text('link3.text')}</span></a>
+      <button type="button" class="nw-lang-btn" data-lang-toggle="" aria-label="Switch language" data-i18n-aria="nav.language">
+        <i data-lucide="languages" class="h-3.5 w-3.5"></i>
+        <span data-lang-label="" {...cms.field('text1', 'text')}>{cms.text('text1')}</span>
+      </button>
+      <button type="button" class="nw-icon-btn nw-theme-btn" data-theme-toggle="" aria-label="Switch theme" aria-pressed="false">
+        <i data-lucide="sun" class="icon-sun h-4 w-4"></i>
+        <i data-lucide="moon" class="icon-moon h-4 w-4"></i>
+      </button>
+    </div>
+  </div>
+</div>
+
+<header class="nw-masthead">
+  <div class="nw-container nw-masthead__grid">
+    <div class="nw-masthead__side">
+      <span><strong data-edition=""></strong></span>
+      <span data-date-long=""></span>
+      <span class="nw-masthead__weather">
+        <i data-lucide="cloud-sun" class="h-3.5 w-3.5 text-accent"></i>
+        <span data-weather=""></span>
+      </span>
+    </div>
+
+    <a href="/" class="nw-wordmark" aria-label="YOUR NEWS home">
+      <span data-brand-first=""></span><span class="nw-wordmark__last" data-brand-last=""></span>
+      <span class="nw-wordmark__tagline" data-tagline=""></span>
+    </a>
+
+    <div class="nw-masthead__side nw-masthead__side--right">
+      <div class="nw-masthead__cta">
+        <a href="/desk" class="nw-btn nw-btn--primary">
+          <i data-lucide="send" class="h-3.5 w-3.5"></i>
+          <span data-i18n="nav.tipShort" {...cms.field('text2', 'text')}>{cms.text('text2')}</span>
+        </a>
+        <a data-i18n="nav.epaper" {...cms.field('link4', 'link', { class: "nw-btn nw-btn--ghost nw-topbar__hide-sm" })}><span data-cms-text>{cms.text('link4.text')}</span></a>
+      </div>
+      <span class="nw-topbar__hide-sm"><span data-i18n="front.edition" {...cms.field('text3', 'text')}>{cms.text('text3')}</span></span>
+    </div>
+  </div>
+</header>
+
+<nav class="nw-nav" data-site-nav="" aria-label="Sections" data-i18n-aria="nav.sections">
+  <div class="nw-container nw-nav__inner">
+    <button type="button" class="nw-menu-btn" data-menu-open="" aria-label="Open menu" data-i18n-aria="nav.openMenu" aria-haspopup="dialog" aria-controls="nw-menu">
+      <i data-lucide="menu" class="h-5 w-5"></i>
+    </button>
+    <div class="nw-nav__links" data-nav-sections=""></div>
+    <div class="nw-nav__tools">
+      <button type="button" class="nw-icon-btn" data-search-open="" aria-label="Search" data-i18n-aria="nav.search" aria-haspopup="dialog" aria-controls="nw-search">
+        <i data-lucide="search" class="h-[19px] w-[19px]"></i>
+      </button>
+      <a href="/desk" class="nw-icon-btn nw-topbar__hide-sm" aria-label="Send a news tip" data-i18n-aria="nav.tip">
+        <i data-lucide="send" class="h-[18px] w-[18px]"></i>
+      </a>
+      <button type="button" class="nw-icon-btn relative" data-bookmarks-open="" aria-label="Saved stories" data-i18n-aria="nav.bookmarks" aria-haspopup="dialog" aria-controls="nw-bookmarks">
+        <i data-lucide="bookmark" class="h-[19px] w-[19px]"></i>
+        <span data-bookmark-count="" {...cms.field('text4', 'text', { class: "nw-badge" })}>{cms.text('text4')}</span>
+      </button>
+    </div>
+  </div>
+</nav>
+
+
+<main id="main">
+  <section class="nw-desk-hero">
+    <div class="nw-container relative py-11 sm:py-16">
+      <div class="grid items-end gap-8 lg:grid-cols-[1.35fr_0.65fr]">
+        <div>
+          <p data-i18n="desk.kicker" {...cms.field('text5', 'text', { class: "nw-eyebrow !text-primary" })}>{cms.text('text5')}</p>
+          <h1 data-i18n="desk.title" {...cms.field('text6', 'text', { class: "nw-desk-hero__title mt-2" })}>{cms.text('text6')}</h1>
+          <p data-i18n="desk.intro" {...cms.field('text7', 'text', { class: "nw-desk-hero__intro" })}>{cms.text('text7')}</p>
+          <p class="mt-4 flex flex-wrap items-center gap-x-4 gap-y-1 text-[10px] uppercase tracking-[0.12em] text-[rgb(var(--band-muted))]">
+            <span class="flex items-center gap-1.5"><i data-lucide="lock" class="h-3.5 w-3.5 text-primary"></i> <span data-i18n="desk.badgeConfidential" {...cms.field('text8', 'text')}>{cms.text('text8')}</span></span>
+            <span class="flex items-center gap-1.5"><i data-lucide="clock-3" class="h-3.5 w-3.5 text-primary"></i> <span data-i18n="desk.badgeResponse" {...cms.field('text9', 'text')}>{cms.text('text9')}</span></span>
+            <span class="flex items-center gap-1.5"><i data-lucide="message-circle" class="h-3.5 w-3.5 text-primary"></i> <span data-i18n="desk.badgeWhatsApp" {...cms.field('text10', 'text')}>{cms.text('text10')}</span></span>
+          </p>
+        </div>
+        <div class="flex flex-wrap gap-2 lg:justify-end">
+          <a data-wa-link="" href="https://wa.me/8801817807594" class="nw-btn nw-btn--primary">
+            <i data-lucide="message-circle" class="h-4 w-4"></i>
+            <span data-i18n="desk.directButton" {...cms.field('text11', 'text')}>{cms.text('text11')}</span>
+          </a>
+          <a href="/policy#privacy" class="nw-btn nw-btn--ghost !border-white/25 !bg-white/[0.06] !text-[#f2efe7] hover:!border-primary hover:!text-white">
+            <i data-lucide="shield-check" class="h-4 w-4"></i>
+            <span data-i18n="desk.privacy" {...cms.field('text12', 'text')}>{cms.text('text12')}</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="nw-container">
+    <div class="nw-desk-tabs" id="desk-tabs" role="tablist" aria-label="News desk forms">
+      <button type="button" class="nw-desk-tab" id="tabbtn-tip" role="tab" aria-selected="true" aria-controls="panel-tip" data-desk-tab="tip">
+        <i data-lucide="send" class="h-4 w-4"></i>
+        <span data-i18n="desk.tabTip" {...cms.field('text13', 'text')}>{cms.text('text13')}</span>
+      </button>
+      <button type="button" class="nw-desk-tab" id="tabbtn-correction" role="tab" aria-selected="false" aria-controls="panel-correction" data-desk-tab="correction" tabindex="-1">
+        <i data-lucide="file-pen-line" class="h-4 w-4"></i>
+        <span data-i18n="desk.tabCorrection" {...cms.field('text14', 'text')}>{cms.text('text14')}</span>
+      </button>
+      <button type="button" class="nw-desk-tab" id="tabbtn-advertise" role="tab" aria-selected="false" aria-controls="panel-advertise" data-desk-tab="advertise" tabindex="-1">
+        <i data-lucide="megaphone" class="h-4 w-4"></i>
+        <span data-i18n="desk.tabAdvertise" {...cms.field('text15', 'text')}>{cms.text('text15')}</span>
+      </button>
+    </div>
+
+    <div id="desk-success" class="nw-success" aria-live="polite">
+      <span class="nw-success__check"><i data-lucide="check" class="h-8 w-8"></i></span>
+      <h2 id="success-title" {...cms.field('text16', 'text', { class: "mt-5 font-display text-[clamp(1.7rem,4vw,2.6rem)] font-semibold tracking-[-0.03em] leading-[1.05]" })}>{cms.text('text16')}</h2>
+      <p id="success-text" class="mx-auto mt-2 max-w-[46ch] text-[13px] leading-relaxed text-muted"></p>
+      <p data-i18n="desk.successRef" {...cms.field('text17', 'text', { class: "mt-4 text-[9.5px] font-bold uppercase tracking-[0.16em] text-muted" })}>{cms.text('text17')}</p>
+      <p class="nw-ref"><i data-lucide="hash" class="h-3.5 w-3.5 text-primary"></i><span id="success-ref"></span></p>
+      <div class="mt-6 flex flex-wrap items-center justify-center gap-2.5">
+        <a id="success-wa" href="#" target="_blank" rel="noopener" class="nw-btn bg-[#128C7E] text-white hover:bg-[#0E776B]">
+          <i data-lucide="message-circle" class="h-4 w-4"></i>
+          <span data-i18n="desk.openWa" {...cms.field('text18', 'text')}>{cms.text('text18')}</span>
+        </a>
+        <button type="button" id="success-continue" class="nw-btn nw-btn--ghost">
+          <i data-lucide="plus" class="h-4 w-4"></i>
+          <span data-i18n="desk.continue" {...cms.field('text19', 'text')}>{cms.text('text19')}</span>
+        </button>
+      </div>
+      <p data-i18n="desk.disclaimer" {...cms.field('text20', 'text', { class: "mx-auto mt-5 max-w-[44ch] text-[11px] leading-relaxed text-muted" })}>{cms.text('text20')}</p>
+    </div>
+
+    <div id="desk-panels" class="grid gap-7 py-7 lg:grid-cols-[1.35fr_0.65fr] lg:gap-9 lg:py-9">
+
+      <div class="min-w-0">
+
+        <div id="saved-wrap" class="mb-5 hidden">
+          <div class="flex items-center justify-between gap-3">
+            <p data-i18n="desk.savedTitle" {...cms.field('text21', 'text', { class: "nw-eyebrow" })}>{cms.text('text21')}</p>
+            <button type="button" id="clear-saved" data-i18n="desk.clearSaved" {...cms.field('text22', 'text', { class: "text-[10.5px] font-semibold text-muted underline decoration-line underline-offset-2 transition hover:text-primary" })}>{cms.text('text22')}</button>
+          </div>
+          <div id="saved-list" class="mt-2 grid gap-2 sm:grid-cols-2"></div>
+        </div>
+
+        
+        <section class="nw-panel" id="panel-tip" role="tabpanel" aria-labelledby="tabbtn-tip">
+          <div class="nw-panel__head">
+            <p data-i18n="desk.tabTip" {...cms.field('text23', 'text', { class: "nw-eyebrow mb-1.5" })}>{cms.text('text23')}</p>
+            <h2 data-i18n="desk.tipTitle" {...cms.field('text24', 'text', { class: "nw-panel__title" })}>{cms.text('text24')}</h2>
+            <p data-i18n="desk.tipIntro" {...cms.field('text25', 'text', { class: "nw-panel__intro" })}>{cms.text('text25')}</p>
+          </div>
+          <form id="form-tip" class="nw-panel__body space-y-4" novalidate="">
+            <div class="grid gap-4 sm:grid-cols-2">
+              <div>
+                <label class="nw-label" for="tip-name"><span data-i18n="desk.name" {...cms.field('text26', 'text')}>{cms.text('text26')}</span> <span data-i18n="desk.nameOptional" {...cms.field('text27', 'text')}>{cms.text('text27')}</span></label>
+                <input id="tip-name" name="name" type="text" autocomplete="name" maxlength="80" class="nw-input" data-i18n-placeholder="desk.namePlaceholder" placeholder="Your name" />
+              </div>
+              <div>
+                <label class="nw-label" for="tip-phone">* <span data-i18n="desk.phone" {...cms.field('text28', 'text')}>{cms.text('text28')}</span></label>
+                <input id="tip-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" maxlength="20" required="" class="nw-input" placeholder="01712 345 678" />
+              </div>
+            </div>
+
+            <label class="nw-check">
+              <input type="checkbox" id="tip-anonymous" />
+              <span data-i18n="desk.anonymous" {...cms.field('text29', 'text')}>{cms.text('text29')}</span>
+            </label>
+
+            <div class="grid gap-4 sm:grid-cols-2">
+              <div>
+                <label class="nw-label" for="tip-location">* <span data-i18n="desk.location" {...cms.field('text30', 'text')}>{cms.text('text30')}</span></label>
+                <input id="tip-location" name="location" type="text" maxlength="140" required="" class="nw-input" data-i18n-placeholder="desk.locationPlaceholder" placeholder="Area, thana, district" />
+              </div>
+              <div>
+                <label class="nw-label" for="tip-when">* <span data-i18n="desk.when" {...cms.field('text31', 'text')}>{cms.text('text31')}</span></label>
+                <input id="tip-when" name="when" type="text" maxlength="100" required="" class="nw-input" data-i18n-placeholder="desk.whenPlaceholder" placeholder="14 November, 10am" />
+              </div>
+            </div>
+
+            <div>
+              <label class="nw-label" for="tip-what">* <span data-i18n="desk.what" {...cms.field('text32', 'text')}>{cms.text('text32')}</span></label>
+              <textarea id="tip-what" name="what" rows="5" maxlength="1200" required="" class="nw-textarea" data-i18n-placeholder="desk.whatPlaceholder" placeholder="Around 10am today, …"></textarea>
+              <p data-i18n="desk.whatHint" {...cms.field('text33', 'text', { class: "mt-1.5 text-[10.5px] leading-relaxed text-muted" })}>{cms.text('text33')}</p>
+            </div>
+
+            <div class="space-y-2.5 border-t border-line pt-4">
+              <label class="nw-check">
+                <input type="checkbox" id="tip-media" checked="" />
+                <span data-i18n="desk.willSend" {...cms.field('text34', 'text')}>{cms.text('text34')}</span>
+              </label>
+              <label class="nw-check">
+                <input type="checkbox" id="tip-consent" checked="" />
+                <span data-i18n="desk.consent" {...cms.field('text35', 'text')}>{cms.text('text35')}</span>
+              </label>
+              <label class="nw-check">
+                <input type="checkbox" id="tip-save" checked="" />
+                <span data-i18n="desk.saveDetails" {...cms.field('text36', 'text')}>{cms.text('text36')}</span>
+              </label>
+            </div>
+
+            <p class="hidden rounded-[7px] border border-[#c81e1e]/35 bg-[#c81e1e]/[0.06] px-3 py-2.5 text-[12px] leading-relaxed text-[#9d1717] dark:text-[#ffb4b4]" id="tip-error" role="alert"></p>
+
+            <button type="submit" class="nw-btn nw-btn--primary w-full !rounded-[8px] !py-3">
+              <i data-lucide="send" class="h-4 w-4"></i>
+              <span data-i18n="desk.send" {...cms.field('text37', 'text')}>{cms.text('text37')}</span>
+            </button>
+            <p class="text-center text-[10.5px] leading-relaxed text-muted">
+              <span data-i18n="desk.disclaimer" {...cms.field('text38', 'text')}>{cms.text('text38')}</span>
+              <a data-i18n="desk.terms" {...cms.field('link5', 'link', { class: "underline decoration-line underline-offset-2 hover:text-primary" })}><span data-cms-text>{cms.text('link5.text')}</span></a> ·
+              <a data-i18n="desk.privacy" {...cms.field('link6', 'link', { class: "underline decoration-line underline-offset-2 hover:text-primary" })}><span data-cms-text>{cms.text('link6.text')}</span></a>
+            </p>
+          </form>
+        </section>
+
+        
+        <section class="nw-panel hidden" id="panel-correction" role="tabpanel" aria-labelledby="tabbtn-correction">
+          <div class="nw-panel__head">
+            <p data-i18n="desk.tabCorrection" {...cms.field('text39', 'text', { class: "nw-eyebrow mb-1.5" })}>{cms.text('text39')}</p>
+            <h2 data-i18n="desk.correctionTitle" {...cms.field('text40', 'text', { class: "nw-panel__title" })}>{cms.text('text40')}</h2>
+            <p data-i18n="desk.correctionIntro" {...cms.field('text41', 'text', { class: "nw-panel__intro" })}>{cms.text('text41')}</p>
+          </div>
+          <form id="form-correction" class="nw-panel__body space-y-4" novalidate="">
+            <div>
+              <label class="nw-label" for="corr-article">* <span data-i18n="desk.correctionArticle" {...cms.field('text42', 'text')}>{cms.text('text42')}</span></label>
+              <input id="corr-article" name="article" type="text" maxlength="400" required="" class="nw-input" data-i18n-placeholder="desk.correctionArticlePlaceholder" placeholder="https://… or paste the headline" />
+            </div>
+
+            <div class="grid gap-4 sm:grid-cols-2">
+              <div>
+                <label class="nw-label" for="corr-wrong">* <span data-i18n="desk.wrong" {...cms.field('text43', 'text')}>{cms.text('text43')}</span></label>
+                <textarea id="corr-wrong" name="wrong" rows="4" maxlength="800" required="" class="nw-textarea" data-i18n-placeholder="desk.wrongPlaceholder" placeholder="The name, date or figure is wrong"></textarea>
+              </div>
+              <div>
+                <label class="nw-label" for="corr-correct">* <span data-i18n="desk.correct" {...cms.field('text44', 'text')}>{cms.text('text44')}</span></label>
+                <textarea id="corr-correct" name="correct" rows="4" maxlength="800" required="" class="nw-textarea" data-i18n-placeholder="desk.correctPlaceholder" placeholder="The correct name, date, figure or context"></textarea>
+              </div>
+            </div>
+
+            <div>
+              <label class="nw-label" for="corr-source"><span data-i18n="desk.source" {...cms.field('text45', 'text')}>{cms.text('text45')}</span> <span data-i18n="desk.nameOptional" {...cms.field('text46', 'text')}>{cms.text('text46')}</span></label>
+              <input id="corr-source" name="source" type="text" maxlength="300" class="nw-input" data-i18n-placeholder="desk.sourcePlaceholder" placeholder="Document, link or witness name" />
+            </div>
+
+            <div class="grid gap-4 border-t border-line pt-4 sm:grid-cols-2">
+              <div>
+                <label class="nw-label" for="corr-name"><span data-i18n="desk.name" {...cms.field('text47', 'text')}>{cms.text('text47')}</span> <span data-i18n="desk.nameOptional" {...cms.field('text48', 'text')}>{cms.text('text48')}</span></label>
+                <input id="corr-name" name="name" type="text" autocomplete="name" maxlength="80" class="nw-input" data-i18n-placeholder="desk.contactPlaceholder" placeholder="Who should we ask for?" />
+              </div>
+              <div>
+                <label class="nw-label" for="corr-phone"><span data-i18n="desk.phone" {...cms.field('text49', 'text')}>{cms.text('text49')}</span> <span data-i18n="desk.nameOptional" {...cms.field('text50', 'text')}>{cms.text('text50')}</span></label>
+                <input id="corr-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" maxlength="20" class="nw-input" placeholder="01712 345 678" />
+              </div>
+            </div>
+
+            <label class="nw-check">
+              <input type="checkbox" id="corr-save" checked="" />
+              <span data-i18n="desk.saveDetails" {...cms.field('text51', 'text')}>{cms.text('text51')}</span>
+            </label>
+
+            <p class="hidden rounded-[7px] border border-[#c81e1e]/35 bg-[#c81e1e]/[0.06] px-3 py-2.5 text-[12px] leading-relaxed text-[#9d1717] dark:text-[#ffb4b4]" id="corr-error" role="alert"></p>
+
+            <button type="submit" class="nw-btn nw-btn--primary w-full !rounded-[8px] !py-3">
+              <i data-lucide="file-pen-line" class="h-4 w-4"></i>
+              <span data-i18n="desk.send" {...cms.field('text52', 'text')}>{cms.text('text52')}</span>
+            </button>
+            <p class="text-center text-[10.5px] leading-relaxed text-muted">
+              <span data-i18n="desk.disclaimer" {...cms.field('text53', 'text')}>{cms.text('text53')}</span>
+              <a data-i18n="desk.terms" {...cms.field('link7', 'link', { class: "underline decoration-line underline-offset-2 hover:text-primary" })}><span data-cms-text>{cms.text('link7.text')}</span></a>
+            </p>
+          </form>
+        </section>
+
+        
+        <section class="nw-panel hidden" id="panel-advertise" role="tabpanel" aria-labelledby="tabbtn-advertise">
+          <div class="nw-panel__head">
+            <p data-i18n="desk.tabAdvertise" {...cms.field('text54', 'text', { class: "nw-eyebrow mb-1.5" })}>{cms.text('text54')}</p>
+            <h2 data-i18n="desk.adTitle" {...cms.field('text55', 'text', { class: "nw-panel__title" })}>{cms.text('text55')}</h2>
+            <p data-i18n="desk.adIntro" {...cms.field('text56', 'text', { class: "nw-panel__intro" })}>{cms.text('text56')}</p>
+          </div>
+          <form id="form-advertise" class="nw-panel__body space-y-4" novalidate="">
+            <div class="grid gap-4 sm:grid-cols-2">
+              <div>
+                <label class="nw-label" for="ad-company">* <span data-i18n="desk.company" {...cms.field('text57', 'text')}>{cms.text('text57')}</span></label>
+                <input id="ad-company" name="company" type="text" maxlength="120" required="" class="nw-input" data-i18n-placeholder="desk.companyPlaceholder" placeholder="Meghna Group" />
+              </div>
+              <div>
+                <label class="nw-label" for="ad-contactName">* <span data-i18n="desk.contactName" {...cms.field('text58', 'text')}>{cms.text('text58')}</span></label>
+                <input id="ad-contactName" name="contactName" type="text" autocomplete="name" maxlength="80" required="" class="nw-input" data-i18n-placeholder="desk.contactPlaceholder" placeholder="Who should we ask for?" />
+              </div>
+            </div>
+
+            <div class="grid gap-4 sm:grid-cols-2">
+              <div>
+                <label class="nw-label" for="ad-phone"><span data-i18n="desk.phone" {...cms.field('text59', 'text')}>{cms.text('text59')}</span></label>
+                <input id="ad-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" maxlength="20" class="nw-input" placeholder="01712 345 678" />
+              </div>
+              <div>
+                <label class="nw-label" for="ad-email"><span data-i18n="desk.email" {...cms.field('text60', 'text')}>{cms.text('text60')}</span></label>
+                <input id="ad-email" name="email" type="email" inputmode="email" autocomplete="email" maxlength="120" class="nw-input" data-i18n-placeholder="desk.emailPlaceholder" placeholder="you@company.com" />
+              </div>
+            </div>
+            <p data-i18n="desk.contactMethod" {...cms.field('text61', 'text', { class: "text-[10.5px] text-muted" })}>{cms.text('text61')}</p>
+
+            <div class="grid gap-4 sm:grid-cols-2">
+              <div>
+                <label class="nw-label" for="ad-type">* <span data-i18n="desk.adType" {...cms.field('text62', 'text')}>{cms.text('text62')}</span></label>
+                <select id="ad-type" name="adType" required="" class="nw-select">
+                  <option value="" data-i18n="desk.adChoose" {...cms.field('text63', 'text')}>{cms.text('text63')}</option>
+                  <option value="Banner — 970×90" data-i18n="desk.adBanner" {...cms.field('text64', 'text')}>{cms.text('text64')}</option>
+                  <option value="Banner — 300×250" data-i18n="desk.adBox" {...cms.field('text65', 'text')}>{cms.text('text65')}</option>
+                  <option value="Sponsored story" data-i18n="desk.adSponsored" {...cms.field('text66', 'text')}>{cms.text('text66')}</option>
+                  <option value="Newsletter placement" data-i18n="desk.adNewsletter" {...cms.field('text67', 'text')}>{cms.text('text67')}</option>
+                  <option value="WhatsApp broadcast" data-i18n="desk.adWa" {...cms.field('text68', 'text')}>{cms.text('text68')}</option>
+                </select>
+              </div>
+              <div>
+                <label class="nw-label" for="ad-budget">* <span data-i18n="desk.budget" {...cms.field('text69', 'text')}>{cms.text('text69')}</span></label>
+                <input id="ad-budget" name="budget" type="text" inputmode="numeric" maxlength="12" required="" class="nw-input" placeholder="1,25,000" />
+              </div>
+            </div>
+
+            <div class="grid gap-4 sm:grid-cols-2">
+              <div>
+                <label class="nw-label" for="ad-start">* <span data-i18n="desk.startDate" {...cms.field('text70', 'text')}>{cms.text('text70')}</span></label>
+                <input id="ad-start" name="start" type="date" class="nw-input" />
+              </div>
+              <div>
+                <label class="nw-label" for="ad-end">* <span data-i18n="desk.endDate" {...cms.field('text71', 'text')}>{cms.text('text71')}</span></label>
+                <input id="ad-end" name="end" type="date" class="nw-input" />
+              </div>
+            </div>
+
+            <div>
+              <label class="nw-label" for="ad-note"><span data-i18n="desk.note" {...cms.field('text72', 'text')}>{cms.text('text72')}</span> <span data-i18n="desk.noteOptional" {...cms.field('text73', 'text')}>{cms.text('text73')}</span></label>
+              <textarea id="ad-note" name="note" rows="3" maxlength="600" class="nw-textarea" data-i18n-placeholder="desk.notePlaceholder" placeholder="Goal, language, creative notes…"></textarea>
+            </div>
+
+            <label class="nw-check">
+              <input type="checkbox" id="ad-save" checked="" />
+              <span data-i18n="desk.saveDetails" {...cms.field('text74', 'text')}>{cms.text('text74')}</span>
+            </label>
+
+            <p class="hidden rounded-[7px] border border-[#c81e1e]/35 bg-[#c81e1e]/[0.06] px-3 py-2.5 text-[12px] leading-relaxed text-[#9d1717] dark:text-[#ffb4b4]" id="ad-error" role="alert"></p>
+
+            <button type="submit" class="nw-btn nw-btn--primary w-full !rounded-[8px] !py-3">
+              <i data-lucide="megaphone" class="h-4 w-4"></i>
+              <span data-i18n="desk.send" {...cms.field('text75', 'text')}>{cms.text('text75')}</span>
+            </button>
+            <p class="text-center text-[10.5px] leading-relaxed text-muted">
+              <span data-i18n="desk.disclaimer" {...cms.field('text76', 'text')}>{cms.text('text76')}</span>
+              <a data-i18n="desk.terms" {...cms.field('link8', 'link', { class: "underline decoration-line underline-offset-2 hover:text-primary" })}><span data-cms-text>{cms.text('link8.text')}</span></a>
+            </p>
+          </form>
+        </section>
+      </div>
+
+      
+      <aside class="space-y-4">
+        <div class="nw-panel p-5">
+          <div class="flex items-center gap-2">
+            <span class="grid h-8 w-8 place-items-center rounded-full bg-primary/10 text-primary"><i data-lucide="route" class="h-4 w-4"></i></span>
+            <h2 data-i18n="desk.howTitle" {...cms.field('text77', 'text', { class: "font-display text-[19px] font-semibold tracking-[-0.02em]" })}>{cms.text('text77')}</h2>
+          </div>
+          <ol class="mt-4 space-y-3.5">
+            <li class="flex gap-3"><span {...cms.field('text78', 'text', { class: "font-display text-[16px] italic text-primary" })}>{cms.text('text78')}</span><div><p data-i18n="desk.how1Title" {...cms.field('text79', 'text', { class: "text-[12px] font-semibold" })}>{cms.text('text79')}</p><p data-i18n="desk.how1Text" {...cms.field('text80', 'text', { class: "mt-0.5 text-[11px] leading-relaxed text-muted" })}>{cms.text('text80')}</p></div></li>
+            <li class="flex gap-3"><span {...cms.field('text81', 'text', { class: "font-display text-[16px] italic text-primary" })}>{cms.text('text81')}</span><div><p data-i18n="desk.how2Title" {...cms.field('text82', 'text', { class: "text-[12px] font-semibold" })}>{cms.text('text82')}</p><p data-i18n="desk.how2Text" {...cms.field('text83', 'text', { class: "mt-0.5 text-[11px] leading-relaxed text-muted" })}>{cms.text('text83')}</p></div></li>
+            <li class="flex gap-3"><span {...cms.field('text84', 'text', { class: "font-display text-[16px] italic text-primary" })}>{cms.text('text84')}</span><div><p data-i18n="desk.how3Title" {...cms.field('text85', 'text', { class: "text-[12px] font-semibold" })}>{cms.text('text85')}</p><p data-i18n="desk.how3Text" {...cms.field('text86', 'text', { class: "mt-0.5 text-[11px] leading-relaxed text-muted" })}>{cms.text('text86')}</p></div></li>
+            <li class="flex gap-3"><span {...cms.field('text87', 'text', { class: "font-display text-[16px] italic text-primary" })}>{cms.text('text87')}</span><div><p data-i18n="desk.how4Title" {...cms.field('text88', 'text', { class: "text-[12px] font-semibold" })}>{cms.text('text88')}</p><p data-i18n="desk.how4Text" {...cms.field('text89', 'text', { class: "mt-0.5 text-[11px] leading-relaxed text-muted" })}>{cms.text('text89')}</p></div></li>
+          </ol>
+        </div>
+
+        <div class="nw-panel p-5">
+          <div class="flex items-center gap-2">
+            <span class="grid h-8 w-8 place-items-center rounded-full bg-primary/10 text-primary"><i data-lucide="lock" class="h-4 w-4"></i></span>
+            <h2 data-i18n="desk.confidentialTitle" {...cms.field('text90', 'text', { class: "font-display text-[19px] font-semibold tracking-[-0.02em]" })}>{cms.text('text90')}</h2>
+          </div>
+          <p data-i18n="desk.confidentialText" {...cms.field('text91', 'text', { class: "mt-3 text-[11.5px] leading-relaxed text-muted" })}>{cms.text('text91')}</p>
+        </div>
+
+        <div class="nw-panel p-5">
+          <div class="flex items-center gap-2">
+            <span class="grid h-8 w-8 place-items-center rounded-full bg-primary/10 text-primary"><i data-lucide="clipboard-check" class="h-4 w-4"></i></span>
+            <h2 data-i18n="desk.goodTipTitle" {...cms.field('text92', 'text', { class: "font-display text-[19px] font-semibold tracking-[-0.02em]" })}>{cms.text('text92')}</h2>
+          </div>
+          <ul class="mt-3 space-y-2 text-[11.5px] leading-relaxed text-muted">
+            <li class="flex gap-2"><i data-lucide="check" class="mt-0.5 h-3.5 w-3.5 shrink-0 text-primary"></i><span data-i18n="desk.good1" {...cms.field('text93', 'text')}>{cms.text('text93')}</span></li>
+            <li class="flex gap-2"><i data-lucide="check" class="mt-0.5 h-3.5 w-3.5 shrink-0 text-primary"></i><span data-i18n="desk.good2" {...cms.field('text94', 'text')}>{cms.text('text94')}</span></li>
+            <li class="flex gap-2"><i data-lucide="check" class="mt-0.5 h-3.5 w-3.5 shrink-0 text-primary"></i><span data-i18n="desk.good3" {...cms.field('text95', 'text')}>{cms.text('text95')}</span></li>
+            <li class="flex gap-2"><i data-lucide="check" class="mt-0.5 h-3.5 w-3.5 shrink-0 text-primary"></i><span data-i18n="desk.good4" {...cms.field('text96', 'text')}>{cms.text('text96')}</span></li>
+          </ul>
+        </div>
+
+        <div class="nw-panel p-5">
+          <div class="flex items-center gap-2">
+            <span class="grid h-8 w-8 place-items-center rounded-full bg-primary/10 text-primary"><i data-lucide="timer" class="h-4 w-4"></i></span>
+            <h2 data-i18n="desk.responseTitle" {...cms.field('text97', 'text', { class: "font-display text-[19px] font-semibold tracking-[-0.02em]" })}>{cms.text('text97')}</h2>
+          </div>
+          <p data-i18n="desk.responseText" {...cms.field('text98', 'text', { class: "mt-3 text-[11.5px] leading-relaxed text-muted" })}>{cms.text('text98')}</p>
+        </div>
+
+        <div class="nw-wa-cta !gap-3 !p-5">
+          <span class="nw-wa-cta__badge"><span class="h-1.5 w-1.5 rounded-full bg-[#25D366]"></span> <span {...cms.field('text99', 'text')}>{cms.text('text99')}</span></span>
+          <h2 data-i18n="desk.directTitle" {...cms.field('text100', 'text', { class: "font-display text-[21px] font-semibold leading-tight" })}>{cms.text('text100')}</h2>
+          <p data-i18n="desk.directText" {...cms.field('text101', 'text', { class: "text-[11.5px] leading-relaxed text-muted" })}>{cms.text('text101')}</p>
+          <a data-wa-link="" href="https://wa.me/8801817807594" class="nw-btn bg-[#128C7E] text-white hover:bg-[#0E776B]">
+            <i data-lucide="message-circle" class="h-4 w-4"></i>
+            <span data-i18n="desk.directButton" {...cms.field('text102', 'text')}>{cms.text('text102')}</span>
+          </a>
+        </div>
+      </aside>
+    </div>
+
+    <section id="desk-history" class="border-t border-line py-8" aria-labelledby="history-title">
+      <div class="flex items-end justify-between gap-4">
+        <div>
+          <p data-i18n="desk.historyTitle" {...cms.field('text103', 'text', { class: "nw-eyebrow" })}>{cms.text('text103')}</p>
+          <h2 id="history-title" data-i18n="desk.historyTitle" {...cms.field('text104', 'text', { class: "mt-1 font-display text-[24px] font-semibold tracking-[-0.02em]" })}>{cms.text('text104')}</h2>
+        </div>
+        <button type="button" id="clear-history" data-i18n="desk.historyClear" {...cms.field('text105', 'text', { class: "hidden text-[10.5px] font-semibold text-muted underline decoration-line underline-offset-2 transition hover:text-primary" })}>{cms.text('text105')}</button>
+      </div>
+      <div id="history-list" class="mt-3"></div>
+    </section>
+  </div>
+</main>
+
+
+<footer class="nw-footer">
+  <div class="nw-container">
+    <div class="nw-footer__grid">
+      <div>
+        <a href="/" class="nw-footer__brand" aria-label="YOUR NEWS home"><span data-brand-first=""></span> <span data-brand-last=""></span></a>
+        <p class="nw-footer__about" data-i18n="footer.about"></p>
+        <div class="nw-footer__social">
+          <a href="#" data-social="facebook" aria-label="Facebook"><i data-lucide="facebook" class="h-4 w-4"></i></a>
+          <a href="#" data-social="instagram" aria-label="Instagram"><i data-lucide="instagram" class="h-4 w-4"></i></a>
+          <a href="#" data-social="youtube" aria-label="YouTube"><i data-lucide="youtube" class="h-4 w-4"></i></a>
+          <a href="#" data-social="tiktok" aria-label="TikTok"><i data-lucide="music-2" class="h-4 w-4"></i></a>
+          <a data-wa-link="" href="https://wa.me/8801817807594" aria-label="WhatsApp"><i data-lucide="message-circle" class="h-4 w-4"></i></a>
+        </div>
+        <p class="mt-5 text-[11px] leading-relaxed text-[rgb(242_239_231/0.64)]">
+          <span data-i18n="footer.editor" {...cms.field('text106', 'text')}>{cms.text('text106')}</span>: <strong class="font-medium text-[rgb(242_239_231/0.85)]" data-editor=""></strong>
+          <span class="mx-1.5">·</span>
+          <span data-i18n="footer.publisher" {...cms.field('text107', 'text')}>{cms.text('text107')}</span>: <strong class="font-medium text-[rgb(242_239_231/0.85)]" data-publisher=""></strong>
+        </p>
+      </div>
+
+      <div>
+        <p data-i18n="footer.sections" {...cms.field('text108', 'text', { class: "nw-footer__title" })}>{cms.text('text108')}</p>
+        <ul class="mt-3" data-footer-sections=""></ul>
+      </div>
+
+      <div>
+        <p data-i18n="footer.company" {...cms.field('text109', 'text', { class: "nw-footer__title" })}>{cms.text('text109')}</p>
+        <ul class="mt-3">
+          <li><a data-i18n="footer.aboutUs" {...cms.field('link9', 'link', { class: "nw-footer__link" })}><span data-cms-text>{cms.text('link9.text')}</span></a></li>
+          <li><a data-i18n="footer.editorial" {...cms.field('link10', 'link', { class: "nw-footer__link" })}><span data-cms-text>{cms.text('link10.text')}</span></a></li>
+          <li><a data-i18n="footer.corrections" {...cms.field('link11', 'link', { class: "nw-footer__link" })}><span data-cms-text>{cms.text('link11.text')}</span></a></li>
+          <li><a data-i18n="footer.advertise" {...cms.field('link12', 'link', { class: "nw-footer__link" })}><span data-cms-text>{cms.text('link12.text')}</span></a></li>
+          <li><a data-i18n="footer.desk" {...cms.field('link13', 'link', { class: "nw-footer__link" })}><span data-cms-text>{cms.text('link13.text')}</span></a></li>
+          <li><a data-i18n="footer.careers" {...cms.field('link14', 'link', { class: "nw-footer__link" })}><span data-cms-text>{cms.text('link14.text')}</span></a></li>
+          <li><a data-i18n="footer.archive" {...cms.field('link15', 'link', { class: "nw-footer__link" })}><span data-cms-text>{cms.text('link15.text')}</span></a></li>
+        </ul>
+      </div>
+
+      <div>
+        <p data-i18n="footer.contact" {...cms.field('text110', 'text', { class: "nw-footer__title" })}>{cms.text('text110')}</p>
+        <ul class="mt-3 space-y-2">
+          <li><a data-wa-link="" href="https://wa.me/8801817807594" class="nw-footer__link inline-flex items-center gap-2"><i data-lucide="message-circle" class="h-3.5 w-3.5 text-[#25D366]"></i><span data-phone=""></span></a></li>
+          <li><a data-phone-link="" href="tel:+8801817807594" class="nw-footer__link inline-flex items-center gap-2"><i data-lucide="phone" class="h-3.5 w-3.5"></i><span data-phone=""></span></a></li>
+          <li><a data-email-link="" href="mailto:desk@yournews.com.bd" class="nw-footer__link inline-flex items-center gap-2"><i data-lucide="mail" class="h-3.5 w-3.5"></i><span data-email=""></span></a></li>
+          <li class="flex items-start gap-2 text-[12.5px] leading-relaxed text-[rgb(242_239_231/0.6)]"><i data-lucide="map-pin" class="mt-0.5 h-3.5 w-3.5 shrink-0"></i><span data-address=""></span></li>
+          <li class="flex items-start gap-2 text-[12.5px] leading-relaxed text-[rgb(242_239_231/0.6)]"><i data-lucide="clock" class="mt-0.5 h-3.5 w-3.5 shrink-0"></i><span><span data-i18n="footer.hours" {...cms.field('text111', 'text')}>{cms.text('text111')}</span>: <span data-hours=""></span></span></li>
+        </ul>
+
+        <div class="nw-footer__channel">
+          <div class="min-w-0">
+            <strong data-i18n="footer.channel" {...cms.field('text112', 'text')}>{cms.text('text112')}</strong>
+            <span data-i18n="front.whatsappText" {...cms.field('text113', 'text')}>{cms.text('text113')}</span>
+          </div>
+          <a data-channel-link="" href="https://wa.me/8801817807594" class="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-[#25D366] text-[#083b26]" aria-label="WhatsApp channel">
+            <i data-lucide="arrow-up-right" class="h-4 w-4"></i>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <div class="nw-footer__how">
+      <div>
+        <strong><span {...cms.field('text114', 'text', { class: "nw-footer__step" })}>{cms.text('text114')}</span> · <span data-i18n="footer.desk" {...cms.field('text115', 'text')}>{cms.text('text115')}</span></strong>
+        <span data-i18n="desk.how1Text" {...cms.field('text116', 'text', { class: "nw-footer__how-text" })}>{cms.text('text116')}</span>
+      </div>
+      <div>
+        <strong><span {...cms.field('text117', 'text', { class: "nw-footer__step" })}>{cms.text('text117')}</span> <span {...cms.field('text118', 'text')}>{cms.text('text118')}</span></strong>
+        <span data-i18n="desk.how2Text" {...cms.field('text119', 'text', { class: "nw-footer__how-text" })}>{cms.text('text119')}</span>
+      </div>
+      <div>
+        <strong><span {...cms.field('text120', 'text', { class: "nw-footer__step" })}>{cms.text('text120')}</span> · <span data-i18n="footer.editorial" {...cms.field('text121', 'text')}>{cms.text('text121')}</span></strong>
+        <span data-i18n="desk.how3Text" {...cms.field('text122', 'text', { class: "nw-footer__how-text" })}>{cms.text('text122')}</span>
+      </div>
+    </div>
+
+    <div class="nw-footer__bottom">
+      <p>© <span data-year=""></span> <span data-site-name=""></span>. <span data-i18n="footer.copyright" {...cms.field('text123', 'text')}>{cms.text('text123')}</span></p>
+      <div class="nw-footer__bottom-links">
+        <a data-i18n="footer.privacy" {...cms.field('link16', 'link')}><span data-cms-text>{cms.text('link16.text')}</span></a>
+        <a data-i18n="footer.terms" {...cms.field('link17', 'link')}><span data-cms-text>{cms.text('link17.text')}</span></a>
+        <a data-i18n="footer.refund" {...cms.field('link18', 'link')}><span data-cms-text>{cms.text('link18.text')}</span></a>
+        <a data-i18n="footer.delivery" {...cms.field('link19', 'link')}><span data-cms-text>{cms.text('link19.text')}</span></a>
+      </div>
+      <div class="nw-footer__chips">
+        <span data-i18n="footer.badge1" {...cms.field('text124', 'text', { class: "nw-footer__chip" })}>{cms.text('text124')}</span>
+        <span data-i18n="footer.badge2" {...cms.field('text125', 'text', { class: "nw-footer__chip" })}>{cms.text('text125')}</span>
+        <span data-i18n="footer.badge3" {...cms.field('text126', 'text', { class: "nw-footer__chip" })}>{cms.text('text126')}</span>
+        <span data-i18n="footer.badge4" {...cms.field('text127', 'text', { class: "nw-footer__chip" })}>{cms.text('text127')}</span>
+      </div>
+      <button type="button" class="nw-footer__top" data-back-top="">
+        <i data-lucide="arrow-up" class="h-3.5 w-3.5"></i>
+        <span data-i18n="nav.backTop" {...cms.field('text128', 'text')}>{cms.text('text128')}</span>
+      </button>
+    </div>
+  </div>
+</footer>
+
+
+<noscript>
+  &lt;div style="max-width:720px;margin:40px auto;padding:20px;border:1px solid #ddd;font-family:system-ui,sans-serif"&gt;
+    The news desk needs JavaScript to prepare your WhatsApp message. Please enable JavaScript.
+  &lt;/div&gt;
+</noscript>
+
+<script is:inline type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ContactPage",
+  "name": "News desk — YOUR NEWS",
+  "url": "https://yournews.com.bd/desk.html",
+  "isPartOf": { "@type": "WebSite", "name": "YOUR NEWS", "url": "https://yournews.com.bd/" },
+  "mainEntity": {
+    "@type": "NewsMediaOrganization",
+    "name": "YOUR NEWS",
+    "contactPoint": {
+      "@type": "ContactPoint",
+      "contactType": "newsroom",
+      "telephone": "+8801817807594",
+      "email": "desk@yournews.com.bd",
+      "availableLanguage": ["bn", "en"]
+    }
+  }
+}
+</script>
+
+<script is:inline src="/assets/js/news.js"></script>
+<script is:inline src="/assets/js/i18n.js"></script>
+<script is:inline src="/assets/js/store.js"></script>
+<script is:inline src="/assets/js/desk.js"></script>
+<script is:inline>if (window.lucide) lucide.createIcons();</script>
+
+
+
+</BaseLayout>

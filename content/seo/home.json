@@ -1,0 +1,26 @@
+{
+  "title": "YOUR NEWS — Independent journalism from Dhaka",
+  "description": "YOUR NEWS is an independent digital newspaper from Dhaka. Breaking news, politics, economy, international affairs, sport, technology, entertainment and opinion — with a WhatsApp news desk.",
+  "canonical": null,
+  "robots": {
+    "index": true,
+    "follow": true
+  },
+  "image": "https://images.unsplash.com/photo-1547683905-f686c993aae5?auto=format&fit=crop&w=1200&h=630&q=80",
+  "imageAlt": null,
+  "og": {
+    "title": "YOUR NEWS — Independent journalism from Dhaka",
+    "description": "Breaking news, politics, economy, sport, technology and opinion from an independent Dhaka newsroom.",
+    "type": "website"
+  },
+  "twitter": {
+    "card": "summary_large_image",
+    "title": "YOUR NEWS — Independent journalism from Dhaka",
+    "description": "Breaking news, politics, economy, sport, technology and opinion from an independent Dhaka newsroom."
+  },
+  "schema": null,
+  "head": [
+    "<link rel=\"icon\" href=\"/assets/img/favicon.svg\">",
+    "<meta name=\"theme-color\" content=\"#FFFFFF\">"
+  ]
+}

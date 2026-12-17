@@ -1,0 +1,46 @@
+{
+  "text": "",
+  "columns": [
+    {
+      "title": "Pages",
+      "links": [
+        {
+          "text": "Article",
+          "href": "/article",
+          "target": null,
+          "rel": null,
+          "title": null
+        },
+        {
+          "text": "Desk",
+          "href": "/desk",
+          "target": null,
+          "rel": null,
+          "title": null
+        },
+        {
+          "text": "Home",
+          "href": "/",
+          "target": null,
+          "rel": null,
+          "title": null
+        },
+        {
+          "text": "Policy",
+          "href": "/policy",
+          "target": null,
+          "rel": null,
+          "title": null
+        },
+        {
+          "text": "Section",
+          "href": "/section",
+          "target": null,
+          "rel": null,
+          "title": null
+        }
+      ]
+    }
+  ],
+  "copyright": "© YOUR NEWS"
+}

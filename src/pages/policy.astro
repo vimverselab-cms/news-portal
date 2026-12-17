@@ -1,0 +1,532 @@
+---
+// Migrated from policy.html. Texts, links and images live in content/data/policy.json.
+import data from '../../content/data/policy.json';
+import { createCms } from '../cms/attrs';
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const cms = createCms(data);
+---
+
+<BaseLayout
+  file="content/data/policy.json"
+  theme={{
+    lang: "bn",
+    htmlAttrs: {"dir":"ltr"},
+    bodyAttrs: {},
+    styles: ["https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,400;1,6..72,500&family=Noto+Serif+Bengali:wght@400;500;600;700&display=swap","/assets/css/style.css","/theme-bridge.css"],
+    channels: {"selector":"html:root:not(.dark):not([data-theme='dark'])","vars":{"primary":"primary","on-primary":"primaryContrast","bg":"background","surface":"surface","surface-2":"surfaceAlt","text":"text","muted":"muted","border":"border"}},
+  }}
+>
+  <Fragment slot="head">
+    <script is:inline src="/assets/js/config.js"></script>
+    <script is:inline>
+(function () {
+  try {
+    var key = CONFIG.storageKeys.theme;
+    var saved = localStorage.getItem(key);
+    var dark = saved ? saved === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
+    document.documentElement.classList.toggle('dark', dark);
+    document.documentElement.setAttribute('data-theme', dark ? 'dark' : 'light');
+    var meta = document.querySelector('meta[name="theme-color"]');
+    if (meta) meta.setAttribute('content', dark ? '#0C0D0F' : '#FFFFFF');
+  } catch (err) {
+    document.documentElement.classList.remove('dark');
+    document.documentElement.setAttribute('data-theme', 'light');
+  }
+})();
+</script>
+    <script is:inline src="https://cdn.tailwindcss.com"></script>
+    <script is:inline>
+  tailwind.config = {
+    darkMode: 'class',
+    theme: {
+      extend: {
+        colors: {
+          bg: 'rgb(var(--bg) / <alpha-value>)',
+          'bg-2': 'rgb(var(--bg-2) / <alpha-value>)',
+          surface: 'rgb(var(--surface) / <alpha-value>)',
+          'surface-2': 'rgb(var(--surface-2) / <alpha-value>)',
+          ink: 'rgb(var(--text) / <alpha-value>)',
+          muted: 'rgb(var(--muted) / <alpha-value>)',
+          line: 'rgb(var(--border) / <alpha-value>)',
+          primary: 'rgb(var(--primary) / <alpha-value>)',
+          'on-primary': 'rgb(var(--on-primary) / <alpha-value>)',
+          accent: 'rgb(var(--accent) / <alpha-value>)',
+          live: 'rgb(var(--live) / <alpha-value>)',
+          band: 'rgb(var(--band) / <alpha-value>)',
+          'band-text': 'rgb(var(--band-text) / <alpha-value>)'
+        },
+        fontFamily: {
+          display: ['Newsreader', 'Georgia', 'serif'],
+          ui: ['Inter', 'system-ui', 'sans-serif'],
+          bn: ['"Noto Serif Bengali"', 'serif']
+        }
+      }
+    }
+  };
+</script>
+    <script is:inline src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  </Fragment>
+
+
+<a data-i18n="nav.skip" {...cms.field('link1', 'link', { class: "sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[130] focus:rounded-lg focus:bg-ink focus:px-4 focus:py-2.5 focus:text-sm focus:font-semibold focus:text-bg" })}><span data-cms-text>{cms.text('link1.text')}</span></a>
+
+
+<div class="nw-topbar">
+  <div class="nw-container nw-topbar__inner">
+    <div class="nw-topbar__group">
+      <span class="nw-topbar__strong hidden sm:inline" data-date-long=""></span>
+      <span class="nw-topbar__strong sm:hidden" data-date-short=""></span>
+      <span class="nw-topbar__sep nw-topbar__hide-sm"></span>
+      <span class="nw-topbar__hide-sm" data-edition=""></span>
+      <span class="nw-topbar__sep nw-topbar__hide-sm"></span>
+      <span class="nw-masthead__weather nw-topbar__hide-sm">
+        <i data-lucide="cloud-sun" class="h-3.5 w-3.5 text-accent"></i>
+        <span data-weather=""></span>
+      </span>
+    </div>
+    <div class="nw-topbar__group">
+      <a data-i18n="nav.epaper" {...cms.field('link2', 'link', { class: "nw-topbar__hide-sm" })}><span data-cms-text>{cms.text('link2.text')}</span></a>
+      <a data-i18n="nav.tipShort" {...cms.field('link3', 'link', { class: "nw-topbar__strong nw-topbar__hide-xs" })}><span data-cms-text>{cms.text('link3.text')}</span></a>
+      <button type="button" class="nw-lang-btn" data-lang-toggle="" aria-label="Switch language" data-i18n-aria="nav.language">
+        <i data-lucide="languages" class="h-3.5 w-3.5"></i>
+        <span data-lang-label="" {...cms.field('text1', 'text')}>{cms.text('text1')}</span>
+      </button>
+      <button type="button" class="nw-icon-btn nw-theme-btn" data-theme-toggle="" aria-label="Switch theme" aria-pressed="false">
+        <i data-lucide="sun" class="icon-sun h-4 w-4"></i>
+        <i data-lucide="moon" class="icon-moon h-4 w-4"></i>
+      </button>
+    </div>
+  </div>
+</div>
+
+<header class="nw-masthead">
+  <div class="nw-container nw-masthead__grid">
+    <div class="nw-masthead__side">
+      <span><strong data-edition=""></strong></span>
+      <span data-date-long=""></span>
+      <span class="nw-masthead__weather">
+        <i data-lucide="cloud-sun" class="h-3.5 w-3.5 text-accent"></i>
+        <span data-weather=""></span>
+      </span>
+    </div>
+
+    <a href="/" class="nw-wordmark" aria-label="YOUR NEWS home">
+      <span data-brand-first=""></span><span class="nw-wordmark__last" data-brand-last=""></span>
+      <span class="nw-wordmark__tagline" data-tagline=""></span>
+    </a>
+
+    <div class="nw-masthead__side nw-masthead__side--right">
+      <div class="nw-masthead__cta">
+        <a href="/desk" class="nw-btn nw-btn--primary">
+          <i data-lucide="send" class="h-3.5 w-3.5"></i>
+          <span data-i18n="nav.tipShort" {...cms.field('text2', 'text')}>{cms.text('text2')}</span>
+        </a>
+        <a data-i18n="nav.epaper" {...cms.field('link4', 'link', { class: "nw-btn nw-btn--ghost nw-topbar__hide-sm" })}><span data-cms-text>{cms.text('link4.text')}</span></a>
+      </div>
+      <span class="nw-topbar__hide-sm"><span data-i18n="front.edition" {...cms.field('text3', 'text')}>{cms.text('text3')}</span></span>
+    </div>
+  </div>
+</header>
+
+<nav class="nw-nav" data-site-nav="" aria-label="Sections" data-i18n-aria="nav.sections">
+  <div class="nw-container nw-nav__inner">
+    <button type="button" class="nw-menu-btn" data-menu-open="" aria-label="Open menu" data-i18n-aria="nav.openMenu" aria-haspopup="dialog" aria-controls="nw-menu">
+      <i data-lucide="menu" class="h-5 w-5"></i>
+    </button>
+    <div class="nw-nav__links" data-nav-sections=""></div>
+    <div class="nw-nav__tools">
+      <button type="button" class="nw-icon-btn" data-search-open="" aria-label="Search" data-i18n-aria="nav.search" aria-haspopup="dialog" aria-controls="nw-search">
+        <i data-lucide="search" class="h-[19px] w-[19px]"></i>
+      </button>
+      <a href="/desk" class="nw-icon-btn nw-topbar__hide-sm" aria-label="Send a news tip" data-i18n-aria="nav.tip">
+        <i data-lucide="send" class="h-[18px] w-[18px]"></i>
+      </a>
+      <button type="button" class="nw-icon-btn relative" data-bookmarks-open="" aria-label="Saved stories" data-i18n-aria="nav.bookmarks" aria-haspopup="dialog" aria-controls="nw-bookmarks">
+        <i data-lucide="bookmark" class="h-[19px] w-[19px]"></i>
+        <span data-bookmark-count="" {...cms.field('text4', 'text', { class: "nw-badge" })}>{cms.text('text4')}</span>
+      </button>
+    </div>
+  </div>
+</nav>
+
+
+<main id="main">
+  <div class="nw-container">
+    <nav class="nw-breadcrumb pt-5" aria-label="Breadcrumb">
+      <a data-i18n="article.home" {...cms.field('link5', 'link')}><span data-cms-text>{cms.text('link5.text')}</span></a>
+      <span>/</span>
+      <span data-i18n="policy.title" {...cms.field('text5', 'text', { class: "text-ink" })}>{cms.text('text5')}</span>
+    </nav>
+
+    <header class="border-b border-line pb-8 pt-6 sm:pb-10">
+      <div class="grid gap-6 lg:grid-cols-[1fr_auto] lg:items-end">
+        <div>
+          <p data-i18n="policy.standards" {...cms.field('text6', 'text', { class: "nw-kicker" })}>{cms.text('text6')}</p>
+          <h1 data-i18n="policy.title" {...cms.field('text7', 'text', { class: "mt-5 max-w-[18ch] font-display text-[clamp(2.4rem,6vw,4.4rem)] font-semibold leading-[1.04] tracking-[-0.045em]" })}>{cms.text('text7')}</h1>
+          <p data-i18n="policy.intro" {...cms.field('text8', 'text', { class: "mt-4 max-w-[62ch] text-[13.5px] leading-relaxed text-muted sm:text-[14.5px]" })}>{cms.text('text8')}</p>
+        </div>
+        <p data-i18n="policy.lastUpdated" {...cms.field('text9', 'text', { class: "text-[10px] font-bold uppercase tracking-[0.14em] text-muted" })}>{cms.text('text9')}</p>
+      </div>
+    </header>
+
+    <div class="grid gap-8 py-8 lg:grid-cols-[240px_minmax(0,1fr)] lg:gap-14 lg:py-10">
+      <aside>
+        <div class="nw-policy-nav" aria-label="On this page" data-i18n-aria="policy.onThisPage">
+          <p data-i18n="policy.onThisPage" {...cms.field('text10', 'text', { class: "mb-2 hidden text-[9.5px] font-bold uppercase tracking-[0.18em] text-muted lg:block" })}>{cms.text('text10')}</p>
+          <a data-policy-link="privacy" data-i18n="policy.privacy" {...cms.field('link6', 'link', { class: "nw-policy-nav__link is-active" })}><span data-cms-text>{cms.text('link6.text')}</span></a>
+          <a data-policy-link="terms" data-i18n="policy.terms" {...cms.field('link7', 'link', { class: "nw-policy-nav__link" })}><span data-cms-text>{cms.text('link7.text')}</span></a>
+          <a data-policy-link="refund" data-i18n="policy.refund" {...cms.field('link8', 'link', { class: "nw-policy-nav__link" })}><span data-cms-text>{cms.text('link8.text')}</span></a>
+          <a data-policy-link="delivery" data-i18n="policy.delivery" {...cms.field('link9', 'link', { class: "nw-policy-nav__link" })}><span data-cms-text>{cms.text('link9.text')}</span></a>
+          <a data-policy-link="standards" data-i18n="policy.standards" {...cms.field('link10', 'link', { class: "nw-policy-nav__link" })}><span data-cms-text>{cms.text('link10.text')}</span></a>
+        </div>
+
+        <div class="nw-panel mt-5 hidden p-5 lg:block">
+          <p data-i18n="policy.needHelp" {...cms.field('text11', 'text', { class: "nw-eyebrow" })}>{cms.text('text11')}</p>
+          <p data-i18n="policy.needHelpText" {...cms.field('text12', 'text', { class: "mt-2 text-[11.5px] leading-relaxed text-muted" })}>{cms.text('text12')}</p>
+          <a href="/desk" class="nw-btn nw-btn--primary mt-4 w-full !min-h-[38px] !text-[11px]">
+            <i data-lucide="mail" class="h-3.5 w-3.5"></i>
+            <span data-i18n="policy.contact" {...cms.field('text13', 'text')}>{cms.text('text13')}</span>
+          </a>
+        </div>
+      </aside>
+
+      <div class="min-w-0">
+        
+        <section class="nw-policy-section" id="privacy">
+          <p {...cms.field('text14', 'text', { class: "nw-kicker" })}>{cms.text('text14')}</p>
+          <h2 data-i18n="policy.privacy" {...cms.field('text15', 'text', { class: "nw-policy-title mt-1.5" })}>{cms.text('text15')}</h2>
+          <p lang="bn" {...cms.field('text16', 'text', { class: "nw-policy-callout !mt-4 !border-l-primary" })}>{cms.text('text16')}</p>
+          <div class="nw-policy-body">
+            <p {...cms.field('text17', 'text')}>{cms.text('text17')}</p>
+
+            <h3 {...cms.field('text18', 'text')}>{cms.text('text18')}</h3>
+            <ul>
+              <li><strong {...cms.field('text19', 'text')}>{cms.text('text19')}</strong> <span {...cms.field('text20', 'text')}>{cms.text('text20')}</span></li>
+              <li><strong {...cms.field('text21', 'text')}>{cms.text('text21')}</strong> <span {...cms.field('text22', 'text')}>{cms.text('text22')}</span> <em {...cms.field('text23', 'text')}>{cms.text('text23')}</em> <span {...cms.field('text24', 'text')}>{cms.text('text24')}</span></li>
+              <li><strong {...cms.field('text25', 'text')}>{cms.text('text25')}</strong> <span {...cms.field('text26', 'text')}>{cms.text('text26')}</span></li>
+            </ul>
+
+            <h3 {...cms.field('text27', 'text')}>{cms.text('text27')}</h3>
+            <p {...cms.field('text28', 'text')}>{cms.text('text28')}</p>
+
+            <h3 {...cms.field('text29', 'text')}>{cms.text('text29')}</h3>
+            <p {...cms.field('text30', 'text')}>{cms.text('text30')}</p>
+
+            <h3 {...cms.field('text31', 'text')}>{cms.text('text31')}</h3>
+            <p {...cms.field('text32', 'text')}>{cms.text('text32')}</p>
+
+            <h3 {...cms.field('text33', 'text')}>{cms.text('text33')}</h3>
+            <p {...cms.field('text34', 'text')}>{cms.text('text34')}</p>
+
+            <h3 {...cms.field('text35', 'text')}>{cms.text('text35')}</h3>
+            <p><span {...cms.field('text36', 'text')}>{cms.text('text36')}</span> <a {...cms.field('link11', 'link')}><span data-cms-text>{cms.text('link11.text')}</span></a><span {...cms.field('text37', 'text')}>{cms.text('text37')}</span></p>
+
+            <h3 {...cms.field('text38', 'text')}>{cms.text('text38')}</h3>
+            <p {...cms.field('text39', 'text')}>{cms.text('text39')}</p>
+          </div>
+        </section>
+
+        
+        <section class="nw-policy-section" id="terms">
+          <p {...cms.field('text40', 'text', { class: "nw-kicker" })}>{cms.text('text40')}</p>
+          <h2 data-i18n="policy.terms" {...cms.field('text41', 'text', { class: "nw-policy-title mt-1.5" })}>{cms.text('text41')}</h2>
+          <p lang="bn" {...cms.field('text42', 'text', { class: "nw-policy-callout !mt-4" })}>{cms.text('text42')}</p>
+          <div class="nw-policy-body">
+            <p {...cms.field('text43', 'text')}>{cms.text('text43')}</p>
+
+            <h3 {...cms.field('text44', 'text')}>{cms.text('text44')}</h3>
+            <p {...cms.field('text45', 'text')}>{cms.text('text45')}</p>
+
+            <h3 {...cms.field('text46', 'text')}>{cms.text('text46')}</h3>
+            <p {...cms.field('text47', 'text')}>{cms.text('text47')}</p>
+
+            <h3 {...cms.field('text48', 'text')}>{cms.text('text48')}</h3>
+            <p {...cms.field('text49', 'text')}>{cms.text('text49')}</p>
+
+            <h3 {...cms.field('text50', 'text')}>{cms.text('text50')}</h3>
+            <p><span {...cms.field('text51', 'text')}>{cms.text('text51')}</span> <a {...cms.field('link12', 'link')}><span data-cms-text>{cms.text('link12.text')}</span></a>.</p>
+
+            <h3 {...cms.field('text52', 'text')}>{cms.text('text52')}</h3>
+            <p {...cms.field('text53', 'text')}>{cms.text('text53')}</p>
+
+            <h3 {...cms.field('text54', 'text')}>{cms.text('text54')}</h3>
+            <p {...cms.field('text55', 'text')}>{cms.text('text55')}</p>
+          </div>
+        </section>
+
+        
+        <section class="nw-policy-section" id="refund">
+          <p {...cms.field('text56', 'text', { class: "nw-kicker" })}>{cms.text('text56')}</p>
+          <h2 data-i18n="policy.refund" {...cms.field('text57', 'text', { class: "nw-policy-title mt-1.5" })}>{cms.text('text57')}</h2>
+          <p lang="bn" {...cms.field('text58', 'text', { class: "nw-policy-callout !mt-4" })}>{cms.text('text58')}</p>
+          <div class="nw-policy-body">
+            <h3 {...cms.field('text59', 'text')}>{cms.text('text59')}</h3>
+            <p {...cms.field('text60', 'text')}>{cms.text('text60')}</p>
+            <p><span {...cms.field('text61', 'text')}>{cms.text('text61')}</span> <a {...cms.field('link13', 'link')}><span data-cms-text>{cms.text('link13.text')}</span></a> <span {...cms.field('text62', 'text')}>{cms.text('text62')}</span></p>
+
+            <h3 {...cms.field('text63', 'text')}>{cms.text('text63')}</h3>
+            <ul>
+              <li {...cms.field('text64', 'text')}>{cms.text('text64')}</li>
+              <li {...cms.field('text65', 'text')}>{cms.text('text65')}</li>
+              <li {...cms.field('text66', 'text')}>{cms.text('text66')}</li>
+              <li {...cms.field('text67', 'text')}>{cms.text('text67')}</li>
+              <li {...cms.field('text68', 'text')}>{cms.text('text68')}</li>
+            </ul>
+
+            <h3 {...cms.field('text69', 'text')}>{cms.text('text69')}</h3>
+            <p {...cms.field('text70', 'text')}>{cms.text('text70')}</p>
+
+            <h3 {...cms.field('text71', 'text')}>{cms.text('text71')}</h3>
+            <p><span {...cms.field('text72', 'text')}>{cms.text('text72')}</span> <a {...cms.field('link14', 'link')}><span data-cms-text>{cms.text('link14.text')}</span></a> <span {...cms.field('text73', 'text')}>{cms.text('text73')}</span> <a {...cms.field('link15', 'link')}><span data-cms-text>{cms.text('link15.text')}</span></a><span {...cms.field('text74', 'text')}>{cms.text('text74')}</span></p>
+          </div>
+        </section>
+
+        
+        <section class="nw-policy-section" id="delivery">
+          <p {...cms.field('text75', 'text', { class: "nw-kicker" })}>{cms.text('text75')}</p>
+          <h2 data-i18n="policy.delivery" {...cms.field('text76', 'text', { class: "nw-policy-title mt-1.5" })}>{cms.text('text76')}</h2>
+          <p lang="bn" {...cms.field('text77', 'text', { class: "nw-policy-callout !mt-4" })}>{cms.text('text77')}</p>
+          <div class="nw-policy-body">
+            <h3 {...cms.field('text78', 'text')}>{cms.text('text78')}</h3>
+            <p {...cms.field('text79', 'text')}>{cms.text('text79')}</p>
+
+            <h3 {...cms.field('text80', 'text')}>{cms.text('text80')}</h3>
+            <p {...cms.field('text81', 'text')}>{cms.text('text81')}</p>
+
+            <h3 {...cms.field('text82', 'text')}>{cms.text('text82')}</h3>
+            <ul>
+              <li {...cms.field('text83', 'text')}>{cms.text('text83')}</li>
+              <li {...cms.field('text84', 'text')}>{cms.text('text84')}</li>
+              <li {...cms.field('text85', 'text')}>{cms.text('text85')}</li>
+              <li {...cms.field('text86', 'text')}>{cms.text('text86')}</li>
+            </ul>
+
+            <h3 {...cms.field('text87', 'text')}>{cms.text('text87')}</h3>
+            <p {...cms.field('text88', 'text')}>{cms.text('text88')}</p>
+
+            <h3 {...cms.field('text89', 'text')}>{cms.text('text89')}</h3>
+            <p {...cms.field('text90', 'text')}>{cms.text('text90')}</p>
+          </div>
+        </section>
+
+        
+        <section class="nw-policy-section" id="standards">
+          <p {...cms.field('text91', 'text', { class: "nw-kicker" })}>{cms.text('text91')}</p>
+          <h2 data-i18n="policy.standards" {...cms.field('text92', 'text', { class: "nw-policy-title mt-1.5" })}>{cms.text('text92')}</h2>
+          <p lang="bn" {...cms.field('text93', 'text', { class: "nw-policy-callout !mt-4" })}>{cms.text('text93')}</p>
+          <div class="nw-policy-body">
+            <h3 id="about" {...cms.field('text94', 'text')}>{cms.text('text94')}</h3>
+            <p {...cms.field('text95', 'text')}>{cms.text('text95')}</p>
+
+            <h3 {...cms.field('text96', 'text')}>{cms.text('text96')}</h3>
+            <p {...cms.field('text97', 'text')}>{cms.text('text97')}</p>
+
+            <h3 {...cms.field('text98', 'text')}>{cms.text('text98')}</h3>
+            <p {...cms.field('text99', 'text')}>{cms.text('text99')}</p>
+
+            <h3 {...cms.field('text100', 'text')}>{cms.text('text100')}</h3>
+            <p><span {...cms.field('text101', 'text')}>{cms.text('text101')}</span> <a {...cms.field('link16', 'link')}><span data-cms-text>{cms.text('link16.text')}</span></a>.</p>
+
+            <h3 {...cms.field('text102', 'text')}>{cms.text('text102')}</h3>
+            <p {...cms.field('text103', 'text')}>{cms.text('text103')}</p>
+
+            <h3 {...cms.field('text104', 'text')}>{cms.text('text104')}</h3>
+            <p {...cms.field('text105', 'text')}>{cms.text('text105')}</p>
+
+            <h3 {...cms.field('text106', 'text')}>{cms.text('text106')}</h3>
+            <p {...cms.field('text107', 'text')}>{cms.text('text107')}</p>
+
+            <h3 id="careers" {...cms.field('text108', 'text')}>{cms.text('text108')}</h3>
+            <p {...cms.field('text109', 'text')}>{cms.text('text109')}</p>
+            <p {...cms.field('text110', 'text')}>{cms.text('text110')}</p>
+          </div>
+        </section>
+
+        <div class="nw-panel mt-8 flex flex-col gap-5 p-6 sm:flex-row sm:items-center sm:justify-between">
+          <div>
+            <p data-i18n="policy.needHelp" {...cms.field('text111', 'text', { class: "nw-eyebrow" })}>{cms.text('text111')}</p>
+            <p data-i18n="policy.needHelpText" {...cms.field('text112', 'text', { class: "mt-1.5 font-display text-[22px] font-semibold leading-tight" })}>{cms.text('text112')}</p>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <a href="/desk" class="nw-btn nw-btn--primary"><i data-lucide="mail" class="h-4 w-4"></i><span data-i18n="policy.contact" {...cms.field('text113', 'text')}>{cms.text('text113')}</span></a>
+            <a data-wa-link="" {...cms.field('link17', 'link', { class: "nw-btn nw-btn--ghost" })}><i data-lucide="message-circle" class="h-4 w-4"></i><span data-cms-text>{cms.text('link17.text')}</span></a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</main>
+
+
+<footer class="nw-footer">
+  <div class="nw-container">
+    <div class="nw-footer__grid">
+      <div>
+        <a href="/" class="nw-footer__brand" aria-label="YOUR NEWS home"><span data-brand-first=""></span> <span data-brand-last=""></span></a>
+        <p class="nw-footer__about" data-i18n="footer.about"></p>
+        <div class="nw-footer__social">
+          <a href="#" data-social="facebook" aria-label="Facebook"><i data-lucide="facebook" class="h-4 w-4"></i></a>
+          <a href="#" data-social="instagram" aria-label="Instagram"><i data-lucide="instagram" class="h-4 w-4"></i></a>
+          <a href="#" data-social="youtube" aria-label="YouTube"><i data-lucide="youtube" class="h-4 w-4"></i></a>
+          <a href="#" data-social="tiktok" aria-label="TikTok"><i data-lucide="music-2" class="h-4 w-4"></i></a>
+          <a data-wa-link="" href="https://wa.me/8801817807594" aria-label="WhatsApp"><i data-lucide="message-circle" class="h-4 w-4"></i></a>
+        </div>
+        <p class="mt-5 text-[11px] leading-relaxed text-[rgb(242_239_231/0.64)]">
+          <span data-i18n="footer.editor" {...cms.field('text114', 'text')}>{cms.text('text114')}</span>: <strong class="font-medium text-[rgb(242_239_231/0.85)]" data-editor=""></strong>
+          <span class="mx-1.5">·</span>
+          <span data-i18n="footer.publisher" {...cms.field('text115', 'text')}>{cms.text('text115')}</span>: <strong class="font-medium text-[rgb(242_239_231/0.85)]" data-publisher=""></strong>
+        </p>
+      </div>
+
+      <div>
+        <p data-i18n="footer.sections" {...cms.field('text116', 'text', { class: "nw-footer__title" })}>{cms.text('text116')}</p>
+        <ul class="mt-3" data-footer-sections=""></ul>
+      </div>
+
+      <div>
+        <p data-i18n="footer.company" {...cms.field('text117', 'text', { class: "nw-footer__title" })}>{cms.text('text117')}</p>
+        <ul class="mt-3">
+          <li><a data-i18n="footer.aboutUs" {...cms.field('link18', 'link', { class: "nw-footer__link" })}><span data-cms-text>{cms.text('link18.text')}</span></a></li>
+          <li><a data-i18n="footer.editorial" {...cms.field('link19', 'link', { class: "nw-footer__link" })}><span data-cms-text>{cms.text('link19.text')}</span></a></li>
+          <li><a data-i18n="footer.corrections" {...cms.field('link20', 'link', { class: "nw-footer__link" })}><span data-cms-text>{cms.text('link20.text')}</span></a></li>
+          <li><a data-i18n="footer.advertise" {...cms.field('link21', 'link', { class: "nw-footer__link" })}><span data-cms-text>{cms.text('link21.text')}</span></a></li>
+          <li><a data-i18n="footer.desk" {...cms.field('link22', 'link', { class: "nw-footer__link" })}><span data-cms-text>{cms.text('link22.text')}</span></a></li>
+          <li><a data-i18n="footer.careers" {...cms.field('link23', 'link', { class: "nw-footer__link" })}><span data-cms-text>{cms.text('link23.text')}</span></a></li>
+          <li><a data-i18n="footer.archive" {...cms.field('link24', 'link', { class: "nw-footer__link" })}><span data-cms-text>{cms.text('link24.text')}</span></a></li>
+        </ul>
+      </div>
+
+      <div>
+        <p data-i18n="footer.contact" {...cms.field('text118', 'text', { class: "nw-footer__title" })}>{cms.text('text118')}</p>
+        <ul class="mt-3 space-y-2">
+          <li><a data-wa-link="" href="https://wa.me/8801817807594" class="nw-footer__link inline-flex items-center gap-2"><i data-lucide="message-circle" class="h-3.5 w-3.5 text-[#25D366]"></i><span data-phone=""></span></a></li>
+          <li><a data-phone-link="" href="tel:+8801817807594" class="nw-footer__link inline-flex items-center gap-2"><i data-lucide="phone" class="h-3.5 w-3.5"></i><span data-phone=""></span></a></li>
+          <li><a data-email-link="" href="mailto:desk@yournews.com.bd" class="nw-footer__link inline-flex items-center gap-2"><i data-lucide="mail" class="h-3.5 w-3.5"></i><span data-email=""></span></a></li>
+          <li class="flex items-start gap-2 text-[12.5px] leading-relaxed text-[rgb(242_239_231/0.6)]"><i data-lucide="map-pin" class="mt-0.5 h-3.5 w-3.5 shrink-0"></i><span data-address=""></span></li>
+          <li class="flex items-start gap-2 text-[12.5px] leading-relaxed text-[rgb(242_239_231/0.6)]"><i data-lucide="clock" class="mt-0.5 h-3.5 w-3.5 shrink-0"></i><span><span data-i18n="footer.hours" {...cms.field('text119', 'text')}>{cms.text('text119')}</span>: <span data-hours=""></span></span></li>
+        </ul>
+
+        <div class="nw-footer__channel">
+          <div class="min-w-0">
+            <strong data-i18n="footer.channel" {...cms.field('text120', 'text')}>{cms.text('text120')}</strong>
+            <span data-i18n="front.whatsappText" {...cms.field('text121', 'text')}>{cms.text('text121')}</span>
+          </div>
+          <a data-channel-link="" href="https://wa.me/8801817807594" class="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-[#25D366] text-[#083b26]" aria-label="WhatsApp channel">
+            <i data-lucide="arrow-up-right" class="h-4 w-4"></i>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <div class="nw-footer__how">
+      <div>
+        <strong><span {...cms.field('text122', 'text', { class: "nw-footer__step" })}>{cms.text('text122')}</span> · <span data-i18n="footer.desk" {...cms.field('text123', 'text')}>{cms.text('text123')}</span></strong>
+        <span data-i18n="desk.how1Text" {...cms.field('text124', 'text', { class: "nw-footer__how-text" })}>{cms.text('text124')}</span>
+      </div>
+      <div>
+        <strong><span {...cms.field('text125', 'text', { class: "nw-footer__step" })}>{cms.text('text125')}</span> <span {...cms.field('text126', 'text')}>{cms.text('text126')}</span></strong>
+        <span data-i18n="desk.how2Text" {...cms.field('text127', 'text', { class: "nw-footer__how-text" })}>{cms.text('text127')}</span>
+      </div>
+      <div>
+        <strong><span {...cms.field('text128', 'text', { class: "nw-footer__step" })}>{cms.text('text128')}</span> · <span data-i18n="footer.editorial" {...cms.field('text129', 'text')}>{cms.text('text129')}</span></strong>
+        <span data-i18n="desk.how3Text" {...cms.field('text130', 'text', { class: "nw-footer__how-text" })}>{cms.text('text130')}</span>
+      </div>
+    </div>
+
+    <div class="nw-footer__bottom">
+      <p>© <span data-year=""></span> <span data-site-name=""></span>. <span data-i18n="footer.copyright" {...cms.field('text131', 'text')}>{cms.text('text131')}</span></p>
+      <div class="nw-footer__bottom-links">
+        <a data-i18n="footer.privacy" {...cms.field('link25', 'link')}><span data-cms-text>{cms.text('link25.text')}</span></a>
+        <a data-i18n="footer.terms" {...cms.field('link26', 'link')}><span data-cms-text>{cms.text('link26.text')}</span></a>
+        <a data-i18n="footer.refund" {...cms.field('link27', 'link')}><span data-cms-text>{cms.text('link27.text')}</span></a>
+        <a data-i18n="footer.delivery" {...cms.field('link28', 'link')}><span data-cms-text>{cms.text('link28.text')}</span></a>
+      </div>
+      <div class="nw-footer__chips">
+        <span data-i18n="footer.badge1" {...cms.field('text132', 'text', { class: "nw-footer__chip" })}>{cms.text('text132')}</span>
+        <span data-i18n="footer.badge2" {...cms.field('text133', 'text', { class: "nw-footer__chip" })}>{cms.text('text133')}</span>
+        <span data-i18n="footer.badge3" {...cms.field('text134', 'text', { class: "nw-footer__chip" })}>{cms.text('text134')}</span>
+        <span data-i18n="footer.badge4" {...cms.field('text135', 'text', { class: "nw-footer__chip" })}>{cms.text('text135')}</span>
+      </div>
+      <button type="button" class="nw-footer__top" data-back-top="">
+        <i data-lucide="arrow-up" class="h-3.5 w-3.5"></i>
+        <span data-i18n="nav.backTop" {...cms.field('text136', 'text')}>{cms.text('text136')}</span>
+      </button>
+    </div>
+  </div>
+</footer>
+
+
+<script is:inline type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  "name": "Policies & standards — YOUR NEWS",
+  "url": "https://yournews.com.bd/policy.html",
+  "description": "Privacy, terms, corrections, advertising refunds, newsletter delivery and editorial standards for YOUR NEWS.",
+  "isPartOf": { "@type": "WebSite", "name": "YOUR NEWS", "url": "https://yournews.com.bd/" },
+  "publisher": { "@type": "NewsMediaOrganization", "name": "YOUR NEWS" }
+}
+</script>
+
+<script is:inline src="/assets/js/news.js"></script>
+<script is:inline src="/assets/js/i18n.js"></script>
+<script is:inline src="/assets/js/store.js"></script>
+<script is:inline>
+(function () {
+  'use strict';
+  var links = Array.prototype.slice.call(document.querySelectorAll('[data-policy-link]'));
+  var sections = Array.prototype.slice.call(document.querySelectorAll('.nw-policy-section'));
+
+  var hashLock = false;
+
+  function setActive(id) {
+    links.forEach(function (link) {
+      link.classList.toggle('is-active', link.getAttribute('data-policy-link') === id);
+    });
+  }
+
+  function update() {
+    if (hashLock) return;
+    var line = window.scrollY + 150;
+    var current = sections[0] ? sections[0].id : '';
+    sections.forEach(function (section) {
+      if (section.offsetTop <= line) current = section.id;
+    });
+    setActive(current);
+  }
+
+  function applyHash() {
+    var id = (window.location.hash || '').replace('#', '');
+    var target = id ? document.getElementById(id) : null;
+    if (!target) { update(); return; }
+    setActive(id);
+    hashLock = true;
+    window.setTimeout(function () { hashLock = false; update(); }, 900);
+  }
+
+  var queued = false;
+  window.addEventListener('scroll', function () {
+    if (queued) return;
+    queued = true;
+    window.requestAnimationFrame(function () { update(); queued = false; });
+  }, { passive: true });
+  window.addEventListener('hashchange', applyHash);
+  window.addEventListener('nw:lang', update);
+  window.addEventListener('load', applyHash);
+  window.setTimeout(applyHash, 200);
+  applyHash();
+
+  links.forEach(function (link) {
+    link.addEventListener('click', function () {
+      links.forEach(function (other) { other.classList.remove('is-active'); });
+      link.classList.add('is-active');
+    });
+  });
+})();
+</script>
+<script is:inline>if (window.lucide) lucide.createIcons();</script>
+
+
+
+</BaseLayout>

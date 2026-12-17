@@ -1,0 +1,10 @@
+{
+  "siteName": "YOUR NEWS",
+  "titleTemplate": "%s · YOUR NEWS",
+  "defaultImage": "/og-default.png",
+  "defaultImageAlt": "YOUR NEWS",
+  "locale": "en_US",
+  "twitterSite": null,
+  "head": [],
+  "schema": null
+}

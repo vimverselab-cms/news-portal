@@ -1,0 +1,673 @@
+---
+// Migrated from section.html. Texts, links and images live in content/data/section.json.
+import data from '../../content/data/section.json';
+import { createCms } from '../cms/attrs';
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const cms = createCms(data);
+---
+
+<BaseLayout
+  file="content/data/section.json"
+  theme={{
+    lang: "bn",
+    htmlAttrs: {"dir":"ltr"},
+    bodyAttrs: {},
+    styles: ["https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,400;1,6..72,500&family=Noto+Serif+Bengali:wght@400;500;600;700&display=swap","/assets/css/style.css","/theme-bridge.css"],
+    channels: {"selector":"html:root:not(.dark):not([data-theme='dark'])","vars":{"primary":"primary","on-primary":"primaryContrast","bg":"background","surface":"surface","surface-2":"surfaceAlt","text":"text","muted":"muted","border":"border"}},
+  }}
+>
+  <Fragment slot="head">
+    <script is:inline src="/assets/js/config.js"></script>
+    <script is:inline>
+(function () {
+  try {
+    var key = CONFIG.storageKeys.theme;
+    var saved = localStorage.getItem(key);
+    var dark = saved ? saved === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
+    document.documentElement.classList.toggle('dark', dark);
+    document.documentElement.setAttribute('data-theme', dark ? 'dark' : 'light');
+    var meta = document.querySelector('meta[name="theme-color"]');
+    if (meta) meta.setAttribute('content', dark ? '#0C0D0F' : '#FFFFFF');
+  } catch (err) {
+    document.documentElement.classList.remove('dark');
+    document.documentElement.setAttribute('data-theme', 'light');
+  }
+})();
+</script>
+    <script is:inline src="https://cdn.tailwindcss.com"></script>
+    <script is:inline>
+  tailwind.config = {
+    darkMode: 'class',
+    theme: {
+      extend: {
+        colors: {
+          bg: 'rgb(var(--bg) / <alpha-value>)',
+          'bg-2': 'rgb(var(--bg-2) / <alpha-value>)',
+          surface: 'rgb(var(--surface) / <alpha-value>)',
+          'surface-2': 'rgb(var(--surface-2) / <alpha-value>)',
+          ink: 'rgb(var(--text) / <alpha-value>)',
+          muted: 'rgb(var(--muted) / <alpha-value>)',
+          line: 'rgb(var(--border) / <alpha-value>)',
+          primary: 'rgb(var(--primary) / <alpha-value>)',
+          'on-primary': 'rgb(var(--on-primary) / <alpha-value>)',
+          accent: 'rgb(var(--accent) / <alpha-value>)',
+          live: 'rgb(var(--live) / <alpha-value>)',
+          band: 'rgb(var(--band) / <alpha-value>)',
+          'band-text': 'rgb(var(--band-text) / <alpha-value>)'
+        },
+        fontFamily: {
+          display: ['Newsreader', 'Georgia', 'serif'],
+          ui: ['Inter', 'system-ui', 'sans-serif'],
+          bn: ['"Noto Serif Bengali"', 'serif']
+        }
+      }
+    }
+  };
+</script>
+    <script is:inline src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  </Fragment>
+
+
+<a data-i18n="nav.skip" {...cms.field('link1', 'link', { class: "sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[130] focus:rounded-lg focus:bg-ink focus:px-4 focus:py-2.5 focus:text-sm focus:font-semibold focus:text-bg" })}><span data-cms-text>{cms.text('link1.text')}</span></a>
+
+
+<div class="nw-topbar">
+  <div class="nw-container nw-topbar__inner">
+    <div class="nw-topbar__group">
+      <span class="nw-topbar__strong hidden sm:inline" data-date-long=""></span>
+      <span class="nw-topbar__strong sm:hidden" data-date-short=""></span>
+      <span class="nw-topbar__sep nw-topbar__hide-sm"></span>
+      <span class="nw-topbar__hide-sm" data-edition=""></span>
+      <span class="nw-topbar__sep nw-topbar__hide-sm"></span>
+      <span class="nw-masthead__weather nw-topbar__hide-sm">
+        <i data-lucide="cloud-sun" class="h-3.5 w-3.5 text-accent"></i>
+        <span data-weather=""></span>
+      </span>
+    </div>
+    <div class="nw-topbar__group">
+      <a data-i18n="nav.epaper" {...cms.field('link2', 'link', { class: "nw-topbar__hide-sm" })}><span data-cms-text>{cms.text('link2.text')}</span></a>
+      <a data-i18n="nav.tipShort" {...cms.field('link3', 'link', { class: "nw-topbar__strong nw-topbar__hide-xs" })}><span data-cms-text>{cms.text('link3.text')}</span></a>
+      <button type="button" class="nw-lang-btn" data-lang-toggle="" aria-label="Switch language" data-i18n-aria="nav.language">
+        <i data-lucide="languages" class="h-3.5 w-3.5"></i>
+        <span data-lang-label="" {...cms.field('text1', 'text')}>{cms.text('text1')}</span>
+      </button>
+      <button type="button" class="nw-icon-btn nw-theme-btn" data-theme-toggle="" aria-label="Switch theme" aria-pressed="false">
+        <i data-lucide="sun" class="icon-sun h-4 w-4"></i>
+        <i data-lucide="moon" class="icon-moon h-4 w-4"></i>
+      </button>
+    </div>
+  </div>
+</div>
+
+<header class="nw-masthead">
+  <div class="nw-container nw-masthead__grid">
+    <div class="nw-masthead__side">
+      <span><strong data-edition=""></strong></span>
+      <span data-date-long=""></span>
+      <span class="nw-masthead__weather">
+        <i data-lucide="cloud-sun" class="h-3.5 w-3.5 text-accent"></i>
+        <span data-weather=""></span>
+      </span>
+    </div>
+
+    <a href="/" class="nw-wordmark" aria-label="YOUR NEWS home">
+      <span data-brand-first=""></span><span class="nw-wordmark__last" data-brand-last=""></span>
+      <span class="nw-wordmark__tagline" data-tagline=""></span>
+    </a>
+
+    <div class="nw-masthead__side nw-masthead__side--right">
+      <div class="nw-masthead__cta">
+        <a href="/desk" class="nw-btn nw-btn--primary">
+          <i data-lucide="send" class="h-3.5 w-3.5"></i>
+          <span data-i18n="nav.tipShort" {...cms.field('text2', 'text')}>{cms.text('text2')}</span>
+        </a>
+        <a data-i18n="nav.epaper" {...cms.field('link4', 'link', { class: "nw-btn nw-btn--ghost nw-topbar__hide-sm" })}><span data-cms-text>{cms.text('link4.text')}</span></a>
+      </div>
+      <span class="nw-topbar__hide-sm"><span data-i18n="front.edition" {...cms.field('text3', 'text')}>{cms.text('text3')}</span></span>
+    </div>
+  </div>
+</header>
+
+<nav class="nw-nav" data-site-nav="" aria-label="Sections" data-i18n-aria="nav.sections">
+  <div class="nw-container nw-nav__inner">
+    <button type="button" class="nw-menu-btn" data-menu-open="" aria-label="Open menu" data-i18n-aria="nav.openMenu" aria-haspopup="dialog" aria-controls="nw-menu">
+      <i data-lucide="menu" class="h-5 w-5"></i>
+    </button>
+    <div class="nw-nav__links" data-nav-sections=""></div>
+    <div class="nw-nav__tools">
+      <button type="button" class="nw-icon-btn" data-search-open="" aria-label="Search" data-i18n-aria="nav.search" aria-haspopup="dialog" aria-controls="nw-search">
+        <i data-lucide="search" class="h-[19px] w-[19px]"></i>
+      </button>
+      <a href="/desk" class="nw-icon-btn nw-topbar__hide-sm" aria-label="Send a news tip" data-i18n-aria="nav.tip">
+        <i data-lucide="send" class="h-[18px] w-[18px]"></i>
+      </a>
+      <button type="button" class="nw-icon-btn relative" data-bookmarks-open="" aria-label="Saved stories" data-i18n-aria="nav.bookmarks" aria-haspopup="dialog" aria-controls="nw-bookmarks">
+        <i data-lucide="bookmark" class="h-[19px] w-[19px]"></i>
+        <span data-bookmark-count="" {...cms.field('text4', 'text', { class: "nw-badge" })}>{cms.text('text4')}</span>
+      </button>
+    </div>
+  </div>
+</nav>
+
+
+<main id="main">
+  <div class="nw-container pt-5 sm:pt-7">
+    <nav class="nw-breadcrumb" aria-label="Breadcrumb">
+      <a data-i18n="article.home" {...cms.field('link5', 'link')}><span data-cms-text>{cms.text('link5.text')}</span></a>
+      <span>/</span>
+      <span id="crumb-section" {...cms.field('text5', 'text', { class: "text-ink" })}>{cms.text('text5')}</span>
+    </nav>
+
+    <header id="section-hero" class="mt-5 border-b border-line pb-7 sm:pb-9">
+      <p id="section-kicker" {...cms.field('text6', 'text', { class: "nw-kicker" })}>{cms.text('text6')}</p>
+      <div class="mt-2 flex flex-wrap items-end justify-between gap-4">
+        <div class="max-w-[760px]">
+          <h1 id="section-title" class="font-display text-[clamp(2.3rem,6vw,4.4rem)] font-semibold leading-[0.95] tracking-[-0.045em]"></h1>
+          <p id="section-blurb" class="mt-3 max-w-[60ch] text-[13px] leading-relaxed text-muted sm:text-[14px]"></p>
+        </div>
+        <p id="section-count" class="text-[10px] font-bold uppercase tracking-[0.14em] text-muted"></p>
+      </div>
+    </header>
+
+    <div id="section-toolbar" class="flex flex-wrap items-center gap-3 border-b border-line py-3.5">
+      <div id="tag-filters" class="flex min-w-0 flex-wrap items-center gap-2" role="group" aria-label="Filter by topic"></div>
+      <div class="ml-auto flex shrink-0 items-center gap-2">
+        <label for="section-sort" data-i18n="section.sort" {...cms.field('text7', 'text', { class: "text-[10px] font-bold uppercase tracking-[0.12em] text-muted" })}>{cms.text('text7')}</label>
+        <select id="section-sort" class="nw-select !h-9 !w-auto !py-0 text-[12px]">
+          <option value="newest" data-i18n="section.newest" {...cms.field('text8', 'text')}>{cms.text('text8')}</option>
+          <option value="mostread" data-i18n="section.mostRead" {...cms.field('text9', 'text')}>{cms.text('text9')}</option>
+        </select>
+      </div>
+    </div>
+
+    <div id="section-content" class="py-7"></div>
+
+    <div id="section-more-wrap" class="hidden pb-10 text-center">
+      <button type="button" id="section-more" class="nw-btn nw-btn--ghost">
+        <span data-i18n="section.loadMore" {...cms.field('text10', 'text')}>{cms.text('text10')}</span>
+        <i data-lucide="chevron-down" class="h-4 w-4"></i>
+      </button>
+      <p id="section-showing" class="mt-2 text-[10.5px] text-muted"></p>
+    </div>
+
+    <section id="other-sections" class="border-t border-line py-10" aria-labelledby="other-sections-title">
+      <div class="flex items-end justify-between gap-4">
+        <div>
+          <p data-i18n="nav.sections" {...cms.field('text11', 'text', { class: "nw-eyebrow" })}>{cms.text('text11')}</p>
+          <h2 id="other-sections-title" data-i18n="section.browseAll" {...cms.field('text12', 'text', { class: "mt-1 font-display text-[clamp(1.5rem,2.7vw,2rem)] font-semibold tracking-[-0.03em]" })}>{cms.text('text12')}</h2>
+        </div>
+      </div>
+      <div id="section-index" class="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-4"></div>
+    </section>
+  </div>
+</main>
+
+
+<footer class="nw-footer">
+  <div class="nw-container">
+    <div class="nw-footer__grid">
+      <div>
+        <a href="/" class="nw-footer__brand" aria-label="YOUR NEWS home"><span data-brand-first=""></span> <span data-brand-last=""></span></a>
+        <p class="nw-footer__about" data-i18n="footer.about"></p>
+        <div class="nw-footer__social">
+          <a href="#" data-social="facebook" aria-label="Facebook"><i data-lucide="facebook" class="h-4 w-4"></i></a>
+          <a href="#" data-social="instagram" aria-label="Instagram"><i data-lucide="instagram" class="h-4 w-4"></i></a>
+          <a href="#" data-social="youtube" aria-label="YouTube"><i data-lucide="youtube" class="h-4 w-4"></i></a>
+          <a href="#" data-social="tiktok" aria-label="TikTok"><i data-lucide="music-2" class="h-4 w-4"></i></a>
+          <a data-wa-link="" href="https://wa.me/8801817807594" aria-label="WhatsApp"><i data-lucide="message-circle" class="h-4 w-4"></i></a>
+        </div>
+        <p class="mt-5 text-[11px] leading-relaxed text-[rgb(242_239_231/0.64)]">
+          <span data-i18n="footer.editor" {...cms.field('text13', 'text')}>{cms.text('text13')}</span>: <strong class="font-medium text-[rgb(242_239_231/0.85)]" data-editor=""></strong>
+          <span class="mx-1.5">·</span>
+          <span data-i18n="footer.publisher" {...cms.field('text14', 'text')}>{cms.text('text14')}</span>: <strong class="font-medium text-[rgb(242_239_231/0.85)]" data-publisher=""></strong>
+        </p>
+      </div>
+
+      <div>
+        <p data-i18n="footer.sections" {...cms.field('text15', 'text', { class: "nw-footer__title" })}>{cms.text('text15')}</p>
+        <ul class="mt-3" data-footer-sections=""></ul>
+      </div>
+
+      <div>
+        <p data-i18n="footer.company" {...cms.field('text16', 'text', { class: "nw-footer__title" })}>{cms.text('text16')}</p>
+        <ul class="mt-3">
+          <li><a data-i18n="footer.aboutUs" {...cms.field('link6', 'link', { class: "nw-footer__link" })}><span data-cms-text>{cms.text('link6.text')}</span></a></li>
+          <li><a data-i18n="footer.editorial" {...cms.field('link7', 'link', { class: "nw-footer__link" })}><span data-cms-text>{cms.text('link7.text')}</span></a></li>
+          <li><a data-i18n="footer.corrections" {...cms.field('link8', 'link', { class: "nw-footer__link" })}><span data-cms-text>{cms.text('link8.text')}</span></a></li>
+          <li><a data-i18n="footer.advertise" {...cms.field('link9', 'link', { class: "nw-footer__link" })}><span data-cms-text>{cms.text('link9.text')}</span></a></li>
+          <li><a data-i18n="footer.desk" {...cms.field('link10', 'link', { class: "nw-footer__link" })}><span data-cms-text>{cms.text('link10.text')}</span></a></li>
+          <li><a data-i18n="footer.careers" {...cms.field('link11', 'link', { class: "nw-footer__link" })}><span data-cms-text>{cms.text('link11.text')}</span></a></li>
+          <li><a data-i18n="footer.archive" {...cms.field('link12', 'link', { class: "nw-footer__link" })}><span data-cms-text>{cms.text('link12.text')}</span></a></li>
+        </ul>
+      </div>
+
+      <div>
+        <p data-i18n="footer.contact" {...cms.field('text17', 'text', { class: "nw-footer__title" })}>{cms.text('text17')}</p>
+        <ul class="mt-3 space-y-2">
+          <li><a data-wa-link="" href="https://wa.me/8801817807594" class="nw-footer__link inline-flex items-center gap-2"><i data-lucide="message-circle" class="h-3.5 w-3.5 text-[#25D366]"></i><span data-phone=""></span></a></li>
+          <li><a data-phone-link="" href="tel:+8801817807594" class="nw-footer__link inline-flex items-center gap-2"><i data-lucide="phone" class="h-3.5 w-3.5"></i><span data-phone=""></span></a></li>
+          <li><a data-email-link="" href="mailto:desk@yournews.com.bd" class="nw-footer__link inline-flex items-center gap-2"><i data-lucide="mail" class="h-3.5 w-3.5"></i><span data-email=""></span></a></li>
+          <li class="flex items-start gap-2 text-[12.5px] leading-relaxed text-[rgb(242_239_231/0.6)]"><i data-lucide="map-pin" class="mt-0.5 h-3.5 w-3.5 shrink-0"></i><span data-address=""></span></li>
+          <li class="flex items-start gap-2 text-[12.5px] leading-relaxed text-[rgb(242_239_231/0.6)]"><i data-lucide="clock" class="mt-0.5 h-3.5 w-3.5 shrink-0"></i><span><span data-i18n="footer.hours" {...cms.field('text18', 'text')}>{cms.text('text18')}</span>: <span data-hours=""></span></span></li>
+        </ul>
+
+        <div class="nw-footer__channel">
+          <div class="min-w-0">
+            <strong data-i18n="footer.channel" {...cms.field('text19', 'text')}>{cms.text('text19')}</strong>
+            <span data-i18n="front.whatsappText" {...cms.field('text20', 'text')}>{cms.text('text20')}</span>
+          </div>
+          <a data-channel-link="" href="https://wa.me/8801817807594" class="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-[#25D366] text-[#083b26]" aria-label="WhatsApp channel">
+            <i data-lucide="arrow-up-right" class="h-4 w-4"></i>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <div class="nw-footer__how">
+      <div>
+        <strong><span {...cms.field('text21', 'text', { class: "nw-footer__step" })}>{cms.text('text21')}</span> · <span data-i18n="footer.desk" {...cms.field('text22', 'text')}>{cms.text('text22')}</span></strong>
+        <span data-i18n="desk.how1Text" {...cms.field('text23', 'text', { class: "nw-footer__how-text" })}>{cms.text('text23')}</span>
+      </div>
+      <div>
+        <strong><span {...cms.field('text24', 'text', { class: "nw-footer__step" })}>{cms.text('text24')}</span> <span {...cms.field('text25', 'text')}>{cms.text('text25')}</span></strong>
+        <span data-i18n="desk.how2Text" {...cms.field('text26', 'text', { class: "nw-footer__how-text" })}>{cms.text('text26')}</span>
+      </div>
+      <div>
+        <strong><span {...cms.field('text27', 'text', { class: "nw-footer__step" })}>{cms.text('text27')}</span> · <span data-i18n="footer.editorial" {...cms.field('text28', 'text')}>{cms.text('text28')}</span></strong>
+        <span data-i18n="desk.how3Text" {...cms.field('text29', 'text', { class: "nw-footer__how-text" })}>{cms.text('text29')}</span>
+      </div>
+    </div>
+
+    <div class="nw-footer__bottom">
+      <p>© <span data-year=""></span> <span data-site-name=""></span>. <span data-i18n="footer.copyright" {...cms.field('text30', 'text')}>{cms.text('text30')}</span></p>
+      <div class="nw-footer__bottom-links">
+        <a data-i18n="footer.privacy" {...cms.field('link13', 'link')}><span data-cms-text>{cms.text('link13.text')}</span></a>
+        <a data-i18n="footer.terms" {...cms.field('link14', 'link')}><span data-cms-text>{cms.text('link14.text')}</span></a>
+        <a data-i18n="footer.refund" {...cms.field('link15', 'link')}><span data-cms-text>{cms.text('link15.text')}</span></a>
+        <a data-i18n="footer.delivery" {...cms.field('link16', 'link')}><span data-cms-text>{cms.text('link16.text')}</span></a>
+      </div>
+      <div class="nw-footer__chips">
+        <span data-i18n="footer.badge1" {...cms.field('text31', 'text', { class: "nw-footer__chip" })}>{cms.text('text31')}</span>
+        <span data-i18n="footer.badge2" {...cms.field('text32', 'text', { class: "nw-footer__chip" })}>{cms.text('text32')}</span>
+        <span data-i18n="footer.badge3" {...cms.field('text33', 'text', { class: "nw-footer__chip" })}>{cms.text('text33')}</span>
+        <span data-i18n="footer.badge4" {...cms.field('text34', 'text', { class: "nw-footer__chip" })}>{cms.text('text34')}</span>
+      </div>
+      <button type="button" class="nw-footer__top" data-back-top="">
+        <i data-lucide="arrow-up" class="h-3.5 w-3.5"></i>
+        <span data-i18n="nav.backTop" {...cms.field('text35', 'text')}>{cms.text('text35')}</span>
+      </button>
+    </div>
+  </div>
+</footer>
+
+
+<noscript>
+  &lt;div style="max-width:720px;margin:40px auto;padding:20px;border:1px solid #ddd;font-family:system-ui,sans-serif"&gt;
+    This section index needs JavaScript to load stories. Please enable JavaScript.
+  &lt;/div&gt;
+</noscript>
+
+<script is:inline type="application/ld+json" id="section-jsonld">
+{
+  "@context": "https://schema.org",
+  "@type": "CollectionPage",
+  "name": "Sections — YOUR NEWS",
+  "url": "https://yournews.com.bd/section.html",
+  "isPartOf": { "@type": "WebSite", "name": "YOUR NEWS", "url": "https://yournews.com.bd/" }
+}
+</script>
+
+<script is:inline src="/assets/js/news.js"></script>
+<script is:inline src="/assets/js/i18n.js"></script>
+<script is:inline src="/assets/js/store.js"></script>
+<script is:inline>
+(function () {
+  'use strict';
+
+  var PAGE_SIZE = 3;
+  var state = {
+    sectionId: '',
+    tag: '',
+    sort: 'newest',
+    shown: PAGE_SIZE
+  };
+
+  function $(selector) { return document.querySelector(selector); }
+  function esc(v) { return Store.esc(v); }
+  function isBn() { return I18N.lang === 'bn'; }
+  function title(a) { return isBn() ? a.titleBn : a.title; }
+  function subtitle(a) { return isBn() ? a.subtitleBn : a.subtitle; }
+  function sectionOf(a) { return NEWS.sectionById(a.sectionId); }
+  function authorOf(a) { return NEWS.authorById(a.authorId); }
+  function secClass(id) { return 'sec-' + id; }
+  function image(url, width) { return NEWS.resize(url, width); }
+  function fallbackAttr() { return ' onerror="this.onerror=null;this.src=\'/assets/img/fallback.svg\'"'; }
+  function authorName(a) {
+    var author = authorOf(a);
+    return author ? (isBn() ? author.nameBn : author.name) : '';
+  }
+  function sectionName(section) { return Store.sectionName(section); }
+
+  function readQuery() {
+    var params = new URLSearchParams(window.location.search);
+    var id = params.get('s') || '';
+    var section = NEWS.sectionById(id);
+    state.sectionId = section ? id : '';
+    state.tag = params.get('tag') || '';
+    state.sort = 'newest';
+    state.shown = PAGE_SIZE;
+    return section;
+  }
+
+  function sectionArticles() {
+    var list = state.sectionId ? NEWS.articlesBySection(state.sectionId) : NEWS.latest();
+    if (state.tag) {
+      list = list.filter(function (a) { return (a.tags || []).indexOf(state.tag) > -1; });
+    }
+    if (state.sort === 'mostread') {
+      list = list.slice().sort(function (a, b) { return b.views - a.views; });
+    }
+    return list;
+  }
+
+  function tagLabel(tag) {
+    var found = '';
+    NEWS.articles.some(function (a) {
+      var index = (a.tags || []).indexOf(tag);
+      if (index > -1) {
+        found = (a.tagsBn && a.tagsBn[index]) || tag;
+        return true;
+      }
+      return false;
+    });
+    return isBn() && found ? found : tag;
+  }
+
+  function updateMeta(section) {
+    var name = section ? sectionName(section) : (isBn() ? 'সব বিভাগ' : 'All sections');
+    var blurb = section ? (isBn() ? section.blurbBn : section.blurb) : (isBn() ? 'সব বিভাগের সর্বশেষ সংবাদ এক জায়গায়।' : 'Every section, in one place.');
+    document.title = name + ' — ' + CONFIG.siteName;
+    $('#crumb-section').textContent = name;
+    $('#section-title').textContent = name;
+    $('#section-blurb').textContent = blurb;
+    $('#section-kicker').textContent = I18N.t('section.stories');
+    $('#section-hero').className = 'mt-5 border-b border-line pb-7 sm:pb-9 ' + (section ? secClass(section.id) : 'sec-national');
+    var metaDesc = document.querySelector('meta[name="description"]');
+    if (metaDesc) metaDesc.setAttribute('content', blurb + ' ' + name + ', YOUR NEWS.');
+    var ogTitle = document.querySelector('meta[property="og:title"]');
+    if (ogTitle) ogTitle.setAttribute('content', name + ' — ' + CONFIG.siteName);
+    var ogDesc = document.querySelector('meta[property="og:description"]');
+    if (ogDesc) ogDesc.setAttribute('content', blurb);
+  }
+
+  function renderTags(list) {
+    var box = $('#tag-filters');
+    if (!box) return;
+    var tags = [];
+    list.forEach(function (a) {
+      (a.tags || []).forEach(function (tag) {
+        if (tags.indexOf(tag) === -1) tags.push(tag);
+      });
+    });
+    tags = tags.slice(0, 8);
+
+    if (!state.sectionId) {
+      box.innerHTML = '';
+      return;
+    }
+
+    box.innerHTML = '<button type="button" class="nw-chip ' + (!state.tag ? 'is-active' : '') + '" data-section-tag="">' + esc(I18N.t('section.allTopics')) + '</button>' +
+      tags.map(function (tag) {
+        return '<button type="button" class="nw-chip ' + (state.tag === tag ? 'is-active' : '') + '" data-section-tag="' + esc(tag) + '">' + esc(tagLabel(tag)) + '</button>';
+      }).join('');
+  }
+
+  function leadCard(a) {
+    var section = sectionOf(a);
+    return '<article class="nw-card group ' + secClass(a.sectionId) + '">' +
+      '<a href="' + Store.articleHref(a.id) + '" class="grid gap-5 md:grid-cols-[1.3fr_1fr] md:items-center md:gap-7">' +
+        '<div class="nw-card__media">' +
+          '<img src="' + esc(image(a.cover, 1100)) + '" alt="' + esc(a.caption || title(a)) + '" width="760" height="475" loading="eager" data-fade' + fallbackAttr() + '>' +
+        '</div>' +
+        '<div>' +
+          '<span class="nw-kicker">' + esc(sectionName(section)) + '</span>' +
+          '<h2 class="nw-card__title mt-2 text-[clamp(1.7rem,3.4vw,2.7rem)] ' + (isBn() ? 'nw-bn' : '') + '">' + esc(title(a)) + '</h2>' +
+          '<p class="mt-3 max-w-[52ch] text-[13px] leading-relaxed text-muted sm:text-[14px]">' + esc(subtitle(a)) + '</p>' +
+          '<div class="nw-meta mt-4"><span>' + esc(authorName(a)) + '</span><span class="nw-meta__dot"></span><span>' + esc(I18N.date(a.publishedAt, 'long')) + '</span><span class="nw-meta__dot"></span><span>' + esc(I18N.number(a.readMinutes)) + ' ' + esc(I18N.t('front.readTime')) + '</span></div>' +
+        '</div>' +
+      '</a>' +
+    '</article>';
+  }
+
+  function gridCard(a) {
+    return '<article class="nw-card group ' + secClass(a.sectionId) + '">' +
+      '<a href="' + Store.articleHref(a.id) + '" class="block">' +
+        '<div class="nw-card__media">' +
+          '<img src="' + esc(image(a.cover, 640)) + '" alt="' + esc(a.caption || title(a)) + '" width="520" height="325" loading="lazy" data-fade' + fallbackAttr() + '>' +
+        '</div>' +
+        '<div class="mt-3">' +
+          '<span class="nw-kicker">' + esc(sectionName(sectionOf(a))) + '</span>' +
+          '<h3 class="nw-card__title mt-1 text-[17px] ' + (isBn() ? 'nw-bn' : '') + '">' + esc(title(a)) + '</h3>' +
+          '<p class="nw-card__sub mt-1.5 line-clamp-2">' + esc(subtitle(a)) + '</p>' +
+        '</div>' +
+      '</a>' +
+      '<div class="nw-meta mt-2"><span>' + esc(authorName(a)) + '</span><span class="nw-meta__dot"></span><span>' + esc(I18N.ago(a.publishedAt)) + '</span></div>' +
+    '</article>';
+  }
+
+  function renderEmpty() {
+    return '<div class="flex flex-col items-center border border-dashed border-line bg-surface-2/40 px-6 py-16 text-center">' +
+      '<span class="grid h-14 w-14 place-items-center rounded-full bg-surface text-muted"><i data-lucide="newspaper" class="h-6 w-6"></i></span>' +
+      '<h2 class="mt-4 font-display text-[24px] font-semibold">' + esc(I18N.t('section.noResults')) + '</h2>' +
+      '<p class="mt-2 max-w-[34ch] text-[12.5px] leading-relaxed text-muted">' + esc(I18N.t('section.noResultsHint')) + '</p>' +
+      '<button type="button" class="nw-btn nw-btn--primary mt-5" data-reset-section>' + esc(I18N.t('section.reset')) + '</button>' +
+    '</div>';
+  }
+
+  function renderSectionIndex() {
+    var box = $('#section-index');
+    if (!box) return;
+    box.innerHTML = NEWS.sections.map(function (section) {
+      var count = NEWS.articlesBySection(section.id).length;
+      return '<a href="/section?s=' + encodeURIComponent(section.id) + '" class="group relative overflow-hidden rounded-[10px] border border-line bg-surface p-4 transition hover:-translate-y-0.5 hover:border-primary hover:shadow-[0_16px_40px_-30px_rgba(0,0,0,.5)] ' + secClass(section.id) + '">' +
+        '<span class="nw-section-chip">' + esc(I18N.number(count)) + ' ' + esc(I18N.t('section.stories')) + '</span>' +
+        '<span class="mt-2 block font-display text-[22px] font-semibold leading-tight tracking-[-0.02em] ' + (isBn() ? 'nw-bn' : '') + '">' + esc(sectionName(section)) + '</span>' +
+        '<span class="mt-1.5 block text-[11.5px] leading-relaxed text-muted">' + esc(isBn() ? section.blurbBn : section.blurb) + '</span>' +
+        '<span class="absolute inset-x-0 bottom-0 h-[3px] bg-[rgb(var(--section-rgb))] opacity-70 transition group-hover:opacity-100"></span>' +
+      '</a>';
+    }).join('');
+  }
+
+  function renderContent() {
+    var box = $('#section-content');
+    var moreWrap = $('#section-more-wrap');
+    var moreBtn = $('#section-more');
+    if (!box) return;
+
+    var section = NEWS.sectionById(state.sectionId);
+    var list = sectionArticles();
+    var hasQuery = new URLSearchParams(window.location.search).has('s');
+
+    if (!section && !hasQuery) {
+      $('#section-toolbar').classList.add('hidden');
+      if (moreWrap) moreWrap.classList.add('hidden');
+      $('#section-title').textContent = isBn() ? 'সব বিভাগ' : 'All sections';
+      $('#section-blurb').textContent = isBn() ? 'সব বিভাগের সর্বশেষ সংবাদ এক জায়গায়।' : 'Every section of YOUR NEWS, in one place.';
+      $('#section-kicker').textContent = I18N.t('nav.sections');
+      $('#section-count').textContent = I18N.number(NEWS.sections.length) + ' ' + I18N.t('section.stories');
+      $('#crumb-section').textContent = isBn() ? 'সব বিভাগ' : 'All sections';
+      var other = document.getElementById('other-sections');
+      if (other) other.classList.add('hidden');
+      box.innerHTML = '<div class="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">' +
+        NEWS.sections.map(function (s) {
+          var count = NEWS.articlesBySection(s.id).length;
+          return '<a href="/section?s=' + encodeURIComponent(s.id) + '" class="group relative overflow-hidden rounded-[10px] border border-line bg-surface p-5 transition hover:-translate-y-0.5 hover:border-primary hover:shadow-[0_16px_40px_-30px_rgba(0,0,0,.5)] ' + secClass(s.id) + '">' +
+            '<span class="nw-section-chip">' + esc(I18N.number(count)) + ' ' + esc(I18N.t('section.stories')) + '</span>' +
+            '<span class="mt-2 block font-display text-[23px] font-semibold leading-tight ' + (isBn() ? 'nw-bn' : '') + '">' + esc(sectionName(s)) + '</span>' +
+            '<span class="mt-2 block text-[11.5px] leading-relaxed text-muted">' + esc(isBn() ? s.blurbBn : s.blurb) + '</span>' +
+            '<span class="absolute inset-x-0 bottom-0 h-[3px] bg-[rgb(var(--section-rgb))] opacity-70 transition group-hover:opacity-100"></span>' +
+          '</a>';
+        }).join('') + '</div>';
+      if (window.lucide) lucide.createIcons();
+      return;
+    }
+
+    if (!section) {
+      box.innerHTML = '';
+      if (moreWrap) moreWrap.classList.add('hidden');
+      $('#section-toolbar').classList.add('hidden');
+      var header = $('#section-hero');
+      header.className = 'mt-5 border-b border-line pb-7 sm:pb-9';
+      $('#section-title').textContent = I18N.t('section.notFound');
+      $('#section-blurb').textContent = I18N.t('section.notFoundText');
+      $('#section-kicker').textContent = I18N.t('section.browseAll');
+      $('#section-count').textContent = '';
+      $('#crumb-section').textContent = I18N.t('section.browseAll');
+      box.innerHTML = '<div class="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">' +
+        NEWS.sections.map(function (s) {
+          var count = NEWS.articlesBySection(s.id).length;
+          return '<a href="/section?s=' + encodeURIComponent(s.id) + '" class="group rounded-[10px] border border-line bg-surface p-5 transition hover:border-primary ' + secClass(s.id) + '">' +
+            '<span class="nw-section-chip">' + esc(I18N.number(count)) + ' ' + esc(I18N.t('section.stories')) + '</span>' +
+            '<span class="mt-2 block font-display text-[23px] font-semibold leading-tight ' + (isBn() ? 'nw-bn' : '') + '">' + esc(sectionName(s)) + '</span>' +
+            '<span class="mt-2 block text-[11.5px] leading-relaxed text-muted">' + esc(isBn() ? s.blurbBn : s.blurb) + '</span>' +
+          '</a>';
+        }).join('') + '</div>';
+      if (window.lucide) lucide.createIcons();
+      return;
+    }
+
+    $('#section-toolbar').classList.remove('hidden');
+
+    if (!list.length) {
+      box.innerHTML = renderEmpty();
+      if (moreWrap) moreWrap.classList.add('hidden');
+      updateCount(0, 0);
+      if (window.lucide) lucide.createIcons();
+      return;
+    }
+
+    var visible = list.slice(0, state.shown);
+    var lead = visible[0];
+    var rest = visible.slice(1);
+
+    box.innerHTML = leadCard(lead) +
+      '<div class="mt-8 grid gap-x-8 gap-y-10 border-t border-line pt-8 sm:grid-cols-2">' +
+        rest.map(gridCard).join('') +
+      '</div>';
+
+    if (moreWrap) {
+      moreWrap.classList.remove('hidden');
+      moreWrap.classList.toggle('hidden', visible.length >= list.length);
+    }
+    if (moreBtn) moreBtn.setAttribute('aria-label', I18N.t('section.loadMore'));
+    updateCount(visible.length, list.length);
+    renderTags(NEWS.articlesBySection(state.sectionId));
+    if (window.lucide) lucide.createIcons();
+    Store.initImages();
+    Store.initReveal();
+    injectJsonLd(list.slice(0, 10));
+  }
+
+  function updateCount(visible, total) {
+    var el = $('#section-count');
+    var showing = $('#section-showing');
+    if (el) {
+      el.textContent = I18N.number(total) + ' ' + I18N.t(total === 1 ? 'section.countOne' : 'section.countMany');
+    }
+    if (showing) {
+      showing.textContent = I18N.t('section.showing') + ' ' + I18N.number(visible) + ' ' + I18N.t('section.of') + ' ' + I18N.number(total);
+    }
+  }
+
+  function injectJsonLd(list) {
+    var node = document.getElementById('section-jsonld');
+    if (!node) return;
+    var section = NEWS.sectionById(state.sectionId);
+    var data = {
+      '@context': 'https://schema.org',
+      '@type': 'CollectionPage',
+      name: (section ? sectionName(section) : 'Sections') + ' — ' + CONFIG.siteName,
+      url: window.location.href,
+      isPartOf: { '@type': 'WebSite', name: CONFIG.siteName, url: 'https://yournews.com.bd/' },
+      mainEntity: {
+        '@type': 'ItemList',
+        numberOfItems: list.length,
+        itemListElement: list.map(function (a, index) {
+          return {
+            '@type': 'ListItem',
+            position: index + 1,
+            url: 'https://yournews.com.bd/article.html?id=' + encodeURIComponent(a.id),
+            name: isBn() ? a.titleBn : a.title
+          };
+        })
+      }
+    };
+    node.textContent = JSON.stringify(data);
+  }
+
+  function bind() {
+    document.addEventListener('click', function (event) {
+      var tag = event.target.closest('[data-section-tag]');
+      if (tag) {
+        state.tag = tag.getAttribute('data-section-tag') || '';
+        state.shown = PAGE_SIZE;
+        var url = new URL(window.location.href);
+        if (state.tag) url.searchParams.set('tag', state.tag);
+        else url.searchParams.delete('tag');
+        try { window.history.replaceState({}, '', url); } catch (err) {}
+        renderContent();
+        return;
+      }
+      if (event.target.closest('[data-reset-section]')) {
+        state.tag = '';
+        state.shown = PAGE_SIZE;
+        renderContent();
+        return;
+      }
+      var sectionLink = event.target.closest('[data-section-link]');
+      if (sectionLink) event.preventDefault();
+    });
+
+    var sort = $('#section-sort');
+    if (sort) {
+      sort.addEventListener('change', function () {
+        state.sort = sort.value;
+        state.shown = PAGE_SIZE;
+        renderContent();
+      });
+    }
+
+    var more = $('#section-more');
+    if (more) {
+      more.addEventListener('click', function () {
+        state.shown += PAGE_SIZE;
+        renderContent();
+      });
+    }
+  }
+
+  function boot() {
+    var section = readQuery();
+    updateMeta(section);
+    renderSectionIndex();
+    renderContent();
+    bind();
+  }
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
+  else boot();
+
+  window.addEventListener('nw:lang', function () {
+    var section = NEWS.sectionById(state.sectionId);
+    updateMeta(section);
+    renderSectionIndex();
+    renderContent();
+  });
+})();
+</script>
+<script is:inline>if (window.lucide) lucide.createIcons();</script>
+
+
+
+</BaseLayout>

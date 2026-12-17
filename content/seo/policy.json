@@ -1,0 +1,26 @@
+{
+  "title": "Policies & standards — YOUR NEWS",
+  "description": "Privacy, terms, corrections, advertising refunds, newsletter delivery and editorial standards for YOUR NEWS.",
+  "canonical": null,
+  "robots": {
+    "index": true,
+    "follow": true
+  },
+  "image": "https://images.unsplash.com/photo-1524995997946-a1c2e315a42f?auto=format&fit=crop&w=1200&h=630&q=80",
+  "imageAlt": null,
+  "og": {
+    "title": "Policies & standards — YOUR NEWS",
+    "description": "How YOUR NEWS handles privacy, corrections, advertising and editorial standards.",
+    "type": "website"
+  },
+  "twitter": {
+    "card": "summary_large_image",
+    "title": null,
+    "description": null
+  },
+  "schema": null,
+  "head": [
+    "<link rel=\"icon\" href=\"/assets/img/favicon.svg\">",
+    "<meta name=\"theme-color\" content=\"#FFFFFF\">"
+  ]
+}

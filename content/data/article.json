@@ -1,0 +1,141 @@
+{
+  "link1": {
+    "text": "Skip to main content",
+    "href": "#main",
+    "target": null,
+    "rel": null,
+    "title": null
+  },
+  "link2": {
+    "text": "E-paper",
+    "href": "#",
+    "target": null,
+    "rel": null,
+    "title": null
+  },
+  "link3": {
+    "text": "Send a tip",
+    "href": "/desk",
+    "target": null,
+    "rel": null,
+    "title": null
+  },
+  "text1": "English",
+  "text2": "Send a tip",
+  "link4": {
+    "text": "E-paper",
+    "href": "#",
+    "target": null,
+    "rel": null,
+    "title": null
+  },
+  "text3": "Today's edition",
+  "text4": "0",
+  "text5": "Save",
+  "text6": "A−",
+  "text7": "2/4",
+  "text8": "A+",
+  "text9": "Link",
+  "text10": "Next",
+  "text11": "Next story",
+  "text12": "Editor",
+  "text13": "Publisher",
+  "text14": "Sections",
+  "text15": "Company",
+  "link5": {
+    "text": "About us",
+    "href": "/policy#about",
+    "target": null,
+    "rel": null,
+    "title": null
+  },
+  "link6": {
+    "text": "Editorial policy",
+    "href": "/policy#standards",
+    "target": null,
+    "rel": null,
+    "title": null
+  },
+  "link7": {
+    "text": "Corrections",
+    "href": "/desk#correction",
+    "target": null,
+    "rel": null,
+    "title": null
+  },
+  "link8": {
+    "text": "Advertise",
+    "href": "/desk#advertise",
+    "target": null,
+    "rel": null,
+    "title": null
+  },
+  "link9": {
+    "text": "News desk",
+    "href": "/desk",
+    "target": null,
+    "rel": null,
+    "title": null
+  },
+  "link10": {
+    "text": "Careers",
+    "href": "/policy#careers",
+    "target": null,
+    "rel": null,
+    "title": null
+  },
+  "link11": {
+    "text": "Archive",
+    "href": "/section",
+    "target": null,
+    "rel": null,
+    "title": null
+  },
+  "text16": "Contact",
+  "text17": "Opening hours",
+  "text18": "Follow our WhatsApp channel",
+  "text19": "Breaking news and desk notes, straight to WhatsApp.",
+  "text20": "01",
+  "text21": "News desk",
+  "text22": "Keep it specific and verifiable — names, places and times help.",
+  "text23": "02",
+  "text24": "· WhatsApp",
+  "text25": "We prepare the message for you; pressing send delivers it.",
+  "text26": "03",
+  "text27": "Editorial policy",
+  "text28": "We may call or message you to confirm the details.",
+  "text29": "All rights reserved.",
+  "link12": {
+    "text": "Privacy",
+    "href": "/policy#privacy",
+    "target": null,
+    "rel": null,
+    "title": null
+  },
+  "link13": {
+    "text": "Terms",
+    "href": "/policy#terms",
+    "target": null,
+    "rel": null,
+    "title": null
+  },
+  "link14": {
+    "text": "Corrections & refunds",
+    "href": "/policy#refund",
+    "target": null,
+    "rel": null,
+    "title": null
+  },
+  "link15": {
+    "text": "Delivery & booking",
+    "href": "/policy#delivery",
+    "target": null,
+    "rel": null,
+    "title": null
+  },
+  "text30": "Independent",
+  "text31": "Corrections policy",
+  "text32": "WhatsApp desk",
+  "text33": "Fact-checked",
+  "text34": "Back to top"
+}

@@ -1,0 +1,16 @@
+{
+  "name": "YOUR NEWS",
+  "tagline": "",
+  "logo": {
+    "src": "/favicon.svg",
+    "alt": "YOUR NEWS",
+    "title": null,
+    "width": 32,
+    "height": 32,
+    "loading": "eager"
+  },
+  "email": "",
+  "phone": "",
+  "address": "",
+  "social": []
+}
